@@ -8,103 +8,55 @@
   <style>
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.25rem;
       margin-top: 1rem;
     }
     .contact-card {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--c-teal);
-      border-radius: 8px;
-      padding: 1.25rem;
-    }
-    .contact-card.accent {
-      border-top-color: var(--c-red);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
     }
     .contact-card h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--title);
-      margin-bottom: 0.85rem;
+      font-size: 1.08rem;
+      color: #0f4c81;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #e2e8f0;
     }
     .contact-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.6rem 0;
-      border-bottom: 1px dashed #cbd5e1;
-      font-size: 0.88rem;
-      flex-wrap: wrap;
-    }
-    .contact-row:last-child {
-      border-bottom: none;
-    }
-    .contact-label {
-      font-weight: 700;
-      color: #475569;
-      min-width: 110px;
-    }
-    .contact-val {
-      color: var(--title);
-      font-weight: 600;
-      flex: 1;
-      word-break: break-all;
-    }
-    .copy-btn {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      color: var(--title);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.3rem 0.65rem;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .copy-btn:hover {
-      background: var(--axis);
-      color: #ffffff;
-      border-color: var(--axis);
+      margin-bottom: 0.6rem;
+      font-size: 0.94rem;
+      color: #334155;
+      line-height: 1.55;
     }
     .template-box {
       background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-      margin-top: 1rem;
-    }
-    .template-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
-    .template-header h3 {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--title);
-    }
-    .template-text {
-      width: 100%;
-      min-height: 240px;
-      padding: 1rem;
       border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      background: #ffffff;
-      font-family: inherit;
-      font-size: 0.88rem;
+      border-radius: 8px;
+      padding: 1.1rem 1.25rem;
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+      color: #1e293b;
+      white-space: pre-wrap;
       line-height: 1.65;
-      color: #334155;
-      resize: vertical;
     }
-    @media (max-width: 760px) {
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
+    .copy-btn {
+      display: inline-block;
+      margin-top: 0.75rem;
+      background: #0f4c81;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover {
+      background: #0c3b64;
     }
   </style>
 </head>
@@ -113,7 +65,7 @@
     <div class="header-block">
       <div class="header-title">2026 台灣美光勞資爭議：謠言查核、訴求與大事記 <span class="arrows">&gt;&gt;</span></div>
       <div class="header-summary">
-        <strong>現況速覽（更新至 12/5）：</strong>基層員工最核心的訴求為<strong>「儘速核發台灣美光關係企業工會（關工）立案證書，整合跨廠團結權�[...]
+        <strong>現況速覽（更新至 12/9）：</strong>基層員工最核心的兩大訴求為<strong>「儘速核發台灣美光關係企業工會（關工）立案證書，整合跨廠團結權」</strong>與<strong>「獎金計算公式透明化、刪除限縮言論與罷工權的和平義務條款」</strong>。因關工申請逾 40 天仍未核發且 12/4 調解再破局，桃園工會幹部已於 <strong>12/7 起在桃園市政府前展開無限期絕食抗議</strong>，資方更於 12/7–12/8 突襲變更兩家子公司董監事名單；下一次調解訂於 <strong>12/18</strong>。
       </div>
     </div>
 
@@ -125,81 +77,59 @@
       <a href="contact.html" class="nav-link active">五、聯絡人與陳情窗口</a>
     </nav>
 
-    <!-- 區塊 1：工會與媒體／連署聯繫窗口 -->
     <section class="context-card">
-      <h2><span class="section-badge">聯繫窗口</span> 工會官方與媒體聯絡資訊</h2>
+      <h2><span class="section-badge green">聲援與陳情</span> 工會對外聯繫窗口與民意代表陳情管道</h2>
       <p class="lead-desc">
-        若您是美光員工欲了解調解與絕食抗議最新動態，或為媒體採訪、民代辦公室聯繫，請透過以下窗口聯繫：
+        目前跨廠區已累積 <strong>8,817 名員工</strong>連署支持成立「台灣美光關係企業工會（關工）」。若您是美光在職員工、媒體記者或關心台灣半導體勞動權益的民眾，可透過以下管道聯繫與協助發聲：
       </p>
 
       <div class="contact-grid">
         <div class="contact-card">
-          <h3>美光桃園工會（台灣美光晶圓科技企業工會）</h3>
-          <div class="contact-row">
-            <span class="contact-label">理事長 林哲瑞</span>
-            <span class="contact-val" id="c-phone1-1">0978-696954</span>
-            <button class="copy-btn" onclick="copyText('c-phone1-1', this)">複製</button>
-          </div>
-          <div class="contact-row">
-            <span class="contact-label">秘書長 魏豫綾</span>
-            <span class="contact-val" id="c-phone1-2">0912-862820</span>
-            <button class="copy-btn" onclick="copyText('c-phone1-2', this)">複製</button>
-          </div>
+          <h3>一、桃園工會／關工籌備窗口</h3>
+          <div class="contact-row"><strong>單位名稱：</strong>台灣美光晶圓科技企業工會（桃園工會）</div>
+          <div class="contact-row"><strong>絕食靜坐地點：</strong>桃園市政府前廣場（12/7 起無限期絕食，要求儘速核發關工立案證書）</div>
+          <div class="contact-row"><strong>官方社群：</strong>請搜尋 Facebook「台灣美光晶圓科技企業工會」取得最新現場直播與聲明</div>
+        </div>
+
+        <div class="contact-card">
+          <h3>二、行政主管機關陳情管道</h3>
+          <div class="contact-row"><strong>桃園市政府勞動局：</strong>督促依 10/27 送件時點事實核發「台灣美光關係企業工會」證書，並嚴格把關 12/18 第四次調解。</div>
+          <div class="contact-row"><strong>經濟部商業發展署／勞動部：</strong>針對資方於 12/7–12/8 絕食期間突襲變更兩家子公司董監事之行為，應依法認定送件時之控制從屬關係。</div>
         </div>
       </div>
     </section>
 
-    <!-- 區塊 2：給立委／桃園市議員的陳情信範本 -->
     <section class="context-card">
-      <h2><span class="section-badge green">聲援行動</span> 給立法委員／桃園市議員之陳情信範本</h2>
-      <p class="lead-desc">
-        歡迎美光同仁或關心台灣半導體勞權的朋友，直接複製下方陳情信範本，寄送給選區立法委員或桃園市議員辦公室，共同要求中央與地方正視�[...]
-      </p>
+      <h2><span class="section-badge">一鍵複製</span> 給立法委員／桃園市議員的陳情信範本</h2>
+      <p class="lead-desc">點擊下方按鈕即可複製完整陳情信內容，透過選區立法委員或桃園市議員臉書粉專、服務處信箱協助轉達關注：</p>
+      <div class="template-box" id="petition-template">主旨：懇請關注「台灣美光關係企業工會（關工）」立案受阻及 12/7 工人絕食抗議案
 
-      <div class="template-box">
-        <div class="template-header">
-          <h3>陳情信範本（可直接複製修改寄出）</h3>
-          <button class="copy-btn" onclick="copyTextarea('petition-template', this)">一鍵複製全文</button>
-        </div>
-        <textarea id="petition-template" class="template-text" readonly>主旨：懇請關注「台灣美光勞資爭議」——加速核發關係企業工會證書，並遏止限縮勞動三權[...]
+委員／議員 您好：
+我是關心台灣半導體產業與勞工權益的市民／美光員工。目前台灣美光跨廠區已有 8,817 名員工連署申請成立「台灣美光關係企業工會（關工）」，自 2026 年 10 月 27 日依法向桃園市政府遞件至今已逾 40 天仍未核發立案證書，迫使工會幹部自 12 月 7 日起在桃園市政府前展開無限期絕食抗議。
 
-【立法委員／桃園市議員】辦公室 您好：
+更令人憂心的是，經濟部商工登記公開資料顯示，10 月遞件時「台灣美光晶圓科技」與「台灣美光記憶體」董事會成員完全一致（盧東暉等 3 人），符合《公司法》第 369-3 條控制從屬要件；但資方卻選在工人絕食期間的 12 月 7 日、12 月 8 日火速改派兩家公司不同董事長，企圖規避《公司法》認定、阻撓關工成立。
 
-我是台灣美光基層員工（或關心台灣勞工權益的市民）。目前台灣美光勞資爭議已從薪酬問題演變為勞工基本權與程序正義的保衛戰，懇請 貴辦公��[...]
+懇請 貴辦公室協助監督：
+1. 督促經濟部與勞動部應以「10 月 27 日依法送件時之客觀事實」認定控制從屬關係，嚴防資方事後變更董監事規避法律。
+2. 督促桃園市政府勞動局第一時間核發「台灣美光關係企業工會」立案證書，並在 12 月 18 日第四次調解中把關，拒絕資方強推「8+2 年禁罷工」等限縮勞動三權條款。
 
-一、儘速完成跨部會審查，核發「台灣美光關係企業工會（關工）」立案證書
-桃園工會與跨廠區 8,789 名員工已於 2026 年 10 月 27 日向桃園市政府勞動局遞件申請成立「台灣美光關係企業工會」。然而全案送件逾一個月，仍卡在[...]
-
-二、把關 12 月 18 日勞資調解，拒絕「8+2 年禁罷工」與「12 個月冷卻期」條款
-桃園工會早已釋出善意不再堅持加碼薪酬金額，僅要求資方公布透明計算公式（避免新獎金制度缺乏計算邏輯且附有「實際發放以公司為準」而可能[...]
-
-懇請 貴辦公室站在保障台灣基層勞工基本權的立場，協助督促主管機關積極介入協調與監督。感謝您的關注與協助！
-
-陳情人：【請填寫您的姓名／聯絡方式】</textarea>
-      </div>
+感謝您的協助與關注！</div>
+      <button class="copy-btn" onclick="copyPetition()">複製陳情信範本</button>
+      <span id="copy-msg" style="margin-left: 0.75rem; color: #16a34a; font-weight: 600; display: none;">已複製到剪貼簿！</span>
     </section>
 
     <footer>
-      資料彙整自公開新聞報導、財報數據、調解紀錄與工會陳情資料，可直接部署於 GitHub Pages。
+      資料彙整自公開新聞報導、經濟部商工登記公示資料、財報數據、調解紀錄與工會陳情資料，可直接部署於 GitHub Pages。
     </footer>
   </div>
 
   <script>
-    function copyText(elementId, btn) {
-      const text = document.getElementById(elementId).innerText;
+    function copyPetition() {
+      const text = document.getElementById('petition-template').innerText;
       navigator.clipboard.writeText(text).then(() => {
-        const original = btn.innerText;
-        btn.innerText = '已複製！';
-        setTimeout(() => { btn.innerText = original; }, 1500);
-      });
-    }
-
-    function copyTextarea(elementId, btn) {
-      const text = document.getElementById(elementId).value;
-      navigator.clipboard.writeText(text).then(() => {
-        const original = btn.innerText;
-        btn.innerText = '已複製全文！';
-        setTimeout(() => { btn.innerText = original; }, 1500);
+        const msg = document.getElementById('copy-msg');
+        msg.style.display = 'inline';
+        setTimeout(() => { msg.style.display = 'none'; }, 2500);
       });
     }
   </script>
