@@ -11,7 +11,11 @@
     expandedIds: new Set(["united-states", "taiwan"])
   };
 
+  const TAIWAN_STRIKE_START_MS = Date.parse("2026-12-07T10:00:00+08:00");
+
   const els = {
+    liveClock: document.getElementById("hs-live-clock"),
+    liveBreakdown: document.getElementById("hs-live-breakdown"),
     methodology: document.getElementById("hs-methodology"),
     kpiOngoing: document.getElementById("hs-kpi-ongoing"),
     kpiCountries: document.getElementById("hs-kpi-countries"),
@@ -41,6 +45,33 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function pad2(num) {
+    return String(num).padStart(2, "0");
+  }
+
+  function formatTaiwanElapsed() {
+    const diffSec = Math.max(0, Math.floor((Date.now() - TAIWAN_STRIKE_START_MS) / 1000));
+    const totalHours = Math.floor(diffSec / 3600);
+    const mins = Math.floor((diffSec % 3600) / 60);
+    const secs = diffSec % 60;
+    const days = Math.floor(totalHours / 24);
+    const remHours = totalHours % 24;
+    const dayNumber = days + 1;
+    const clockStr = `${totalHours}:${pad2(mins)}:${pad2(secs)}`;
+    const breakdownStr = `第 ${dayNumber} 天（已連續 ${days} 天 ${remHours} 小時 ${pad2(mins)} 分 ${pad2(secs)} 秒）`;
+    return { clockStr, breakdownStr, dayNumber };
+  }
+
+  function updateLiveTimers() {
+    const { clockStr, breakdownStr, dayNumber } = formatTaiwanElapsed();
+    if (els.liveClock) els.liveClock.textContent = clockStr;
+    if (els.liveBreakdown) els.liveBreakdown.textContent = breakdownStr;
+    const inlineClock = document.getElementById("hs-tw-inline-clock");
+    if (inlineClock) {
+      inlineClock.textContent = `第 ${dayNumber} 天 · ${clockStr}`;
+    }
   }
 
   function statusClass(item) {
@@ -293,7 +324,9 @@
           </td>
           <td>
             <div class="hs-metric-wrap">
-              <div class="hs-metric-val ${item.isOngoing ? "is-live" : ""}">${escapeHtml(item.durationDisplay)}</div>
+              <div class="hs-metric-val ${item.isOngoing ? "is-live" : ""}">
+                ${item.isTaiwan ? `<span class="hs-inline-clock" id="hs-tw-inline-clock">${escapeHtml(item.durationDisplay)}</span>` : escapeHtml(item.durationDisplay)}
+              </div>
               <div class="hs-metric-track" title="${escapeHtml(item.durationNote)}">
                 <div class="hs-metric-fill ${item.isOngoing ? "is-tw" : ""}" style="width: ${barPct}%"></div>
               </div>
@@ -423,6 +456,7 @@
       els.countryView.hidden = false;
       els.regionView.hidden = true;
       renderCountryTable(filtered);
+      updateLiveTimers();
     } else {
       els.countryView.hidden = true;
       els.regionView.hidden = false;
@@ -481,4 +515,6 @@
   initStatic();
   bindEvents();
   render();
+  updateLiveTimers();
+  setInterval(updateLiveTimers, 1000);
 })();

@@ -32,6 +32,91 @@
     }
     .hs-tw-callout strong { color: #9f1239; }
 
+    /* Live Hunger Strike Timer */
+    .hs-live-counter {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid #334155;
+      border-left: 5px solid #dc2626;
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+      color: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+    .hs-live-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .hs-live-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fca5a5;
+    }
+    .hs-live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+      animation: hs-pulse 1.6s infinite;
+    }
+    @keyframes hs-pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+      70% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .hs-live-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .hs-live-sub {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+    }
+    .hs-live-clock-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.25rem;
+    }
+    .hs-live-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      color: #fef08a;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 2px 10px rgba(254, 240, 138, 0.18);
+    }
+    .hs-live-breakdown {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      font-variant-numeric: tabular-nums;
+    }
+    .hs-inline-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      color: #b91c1c;
+      font-variant-numeric: tabular-nums;
+    }
+    @media (max-width: 680px) {
+      .hs-live-clock-wrap { align-items: flex-start; }
+    }
+
     .hs-kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -474,6 +559,23 @@
 
     <section class="context-card">
       <h2><span class="section-badge red">不間斷絕食</span> 2026 全球「連續不間斷」絕食抗議排行（持續進行中優先 → 最長連續天數）</h2>
+
+      <div class="hs-live-counter" aria-live="off">
+        <div class="hs-live-left">
+          <div class="hs-live-kicker">
+            <span class="hs-live-dot" aria-hidden="true"></span>
+            LIVE 持續計時中（不間斷）
+          </div>
+          <div class="hs-live-title">桃園美光工會會長絕食抗議（Hunger Strike）</div>
+          <div class="hs-live-sub">
+            起算時間：2026/12/07 10:00（台灣時間 UTC+8）｜地點：桃園市政府前廣場
+          </div>
+        </div>
+        <div class="hs-live-clock-wrap">
+          <div class="hs-live-clock" id="hs-live-clock">000:00:00</div>
+          <div class="hs-live-breakdown" id="hs-live-breakdown">計算中...</div>
+        </div>
+      </div>
 
       <div class="hs-tw-callout">
         <strong>台灣美光絕食目前名列全球進行中第 2 位：</strong>排除每週僅絕食一天的間歇式行動後，截至 2026 年 12 月 13 日，全球可核實仍在連續不間斷進行中的絕食共有 <strong>3 國</strong>：<strong>#1 美國 ICE 拘留設施（16+ 天）</strong>、<strong>#2 台灣桃園美光工會幹部（第 7 天／逾 135 小時）</strong>、<strong>#3 尼泊爾 Dr. Govinda KC 第 26 次絕食（第 3 天）</strong>。
