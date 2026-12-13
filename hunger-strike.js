@@ -65,6 +65,10 @@
   }
 
   function updateLiveTimers() {
+    if (typeof window.updateTaiwanHungerClock === "function") {
+      window.updateTaiwanHungerClock();
+      return;
+    }
     const { clockStr, breakdownStr, dayNumber } = formatTaiwanElapsed();
     if (els.liveClock) els.liveClock.textContent = clockStr;
     if (els.liveBreakdown) els.liveBreakdown.textContent = breakdownStr;
@@ -516,5 +520,7 @@
   bindEvents();
   render();
   updateLiveTimers();
-  setInterval(updateLiveTimers, 1000);
+  if (typeof window.updateTaiwanHungerClock !== "function") {
+    setInterval(updateLiveTimers, 1000);
+  }
 })();
