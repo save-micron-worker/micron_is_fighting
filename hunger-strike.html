@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 全球絕食抗議排行｜2026 台灣美光勞資爭議</title>
+  <title>2026 全球不間斷絕食抗議排行｜2026 台灣美光勞資爭議</title>
   <link rel="stylesheet" href="style.css" />
   <style>
     [hidden] { display: none !important; }
@@ -26,7 +26,7 @@
       border-left: 5px solid #dc2626;
       border-radius: 10px;
       padding: 1rem 1.25rem;
-      margin-bottom: 1.35rem;
+      margin-bottom: 1.25rem;
       font-size: 0.93rem;
       color: #1e293b;
     }
@@ -52,7 +52,7 @@
       margin-bottom: 0.3rem;
     }
     .hs-kpi-value {
-      font-size: 1.55rem;
+      font-size: 1.52rem;
       font-weight: 800;
       color: #0f4c81;
       line-height: 1.2;
@@ -60,7 +60,7 @@
     }
     .hs-kpi-card.is-alert .hs-kpi-value { color: #dc2626; }
     .hs-kpi-sub {
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: #64748b;
       margin-top: 0.25rem;
     }
@@ -98,7 +98,7 @@
     .hs-bars { display: flex; flex-direction: column; gap: 0.65rem; }
     .hs-bar-row {
       display: grid;
-      grid-template-columns: 112px 1fr 88px;
+      grid-template-columns: 112px 1fr 116px;
       align-items: center;
       gap: 0.65rem;
       padding: 0.25rem 0.4rem;
@@ -121,12 +121,14 @@
       border-radius: 999px;
       transition: width 0.3s ease;
     }
+    .hs-bar-fill.is-ongoing-bar { background: #dc2626; }
     .hs-bar-val {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #475569;
       text-align: right;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
     .hs-breakdown { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -243,6 +245,24 @@
       color: #334155;
       white-space: nowrap;
     }
+    .hs-tier-row td {
+      padding: 0.55rem 0.9rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .hs-tier-ongoing td {
+      background: #fef2f2;
+      color: #991b1b;
+      border-top: 1px solid #fecaca;
+      border-bottom: 1px solid #fecaca;
+    }
+    .hs-tier-concluded td {
+      background: #f1f5f9;
+      color: #334155;
+      border-top: 2px solid #cbd5e1;
+      border-bottom: 1px solid #cbd5e1;
+    }
     .hs-table tbody tr.hs-data-row {
       border-bottom: 1px solid #e2e8f0;
       cursor: pointer;
@@ -268,8 +288,8 @@
       font-variant-numeric: tabular-nums;
     }
     .hs-rank.top-1 { background: #dc2626; color: #fff; }
-    .hs-rank.top-2 { background: #0f4c81; color: #fff; }
-    .hs-rank.top-3 { background: #334155; color: #fff; }
+    .hs-rank.top-2 { background: #b91c1c; color: #fff; }
+    .hs-rank.top-3 { background: #0f4c81; color: #fff; }
 
     .hs-country-cell { display: flex; flex-direction: column; gap: 2px; }
     .hs-country-name { font-weight: 800; color: #0f172a; font-size: 0.94rem; }
@@ -286,8 +306,9 @@
       vertical-align: middle;
     }
 
-    .hs-metric-wrap { min-width: 130px; }
+    .hs-metric-wrap { min-width: 155px; }
     .hs-metric-val { font-weight: 800; color: #0f172a; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+    .hs-metric-val.is-live { color: #b91c1c; }
     .hs-metric-track {
       height: 6px;
       background: #e2e8f0;
@@ -311,7 +332,7 @@
     .hs-pill-intermittent { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
     .hs-pill-concluded { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
 
-    .hs-duration { font-size: 0.82rem; color: #475569; max-width: 195px; }
+    .hs-duration { font-size: 0.81rem; color: #475569; max-width: 195px; }
 
     .hs-expand-btn {
       border: 1px solid #cbd5e1;
@@ -381,7 +402,8 @@
     }
     .hs-reg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
     .hs-reg-card h3 { font-size: 1.05rem; color: #0f172a; }
-    .hs-reg-stat { font-size: 0.84rem; font-weight: 800; color: #0f4c81; font-variant-numeric: tabular-nums; }
+    .hs-reg-stat { font-size: 0.82rem; font-weight: 800; color: #0f4c81; font-variant-numeric: tabular-nums; text-align: right; }
+    .hs-reg-stat.is-live { color: #dc2626; }
     .hs-reg-sub { font-size: 0.82rem; color: #475569; }
     .hs-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .hs-chip {
@@ -428,7 +450,7 @@
     }
     @media (max-width: 520px) {
       .hs-kpi-grid { grid-template-columns: 1fr; }
-      .hs-bar-row { grid-template-columns: 92px 1fr 76px; }
+      .hs-bar-row { grid-template-columns: 92px 1fr 98px; }
     }
   </style>
 </head>
@@ -451,45 +473,45 @@
     </nav>
 
     <section class="context-card">
-      <h2><span class="section-badge red">全球視野</span> 2026 全球絕食抗議活動排行（依公開紀錄場次／串聯設施排序）</h2>
+      <h2><span class="section-badge red">不間斷絕食</span> 2026 全球「連續不間斷」絕食抗議排行（持續進行中優先 → 最長連續天數）</h2>
 
       <div class="hs-tw-callout">
-        <strong>台灣美光絕食在 2026 全球脈絡中的位置：</strong>桃園美光工會幹部自 2026 年 12 月 7 日起於桃園市政府前展開無限期絕食，截至 12 月 13 日已邁入<strong>第 7 天（逾 135 小時）</strong>，是 2026 年年底亞太地區少數仍在進行中的科技業勞權絕食行動，亦已納入下方 2026 全球排行與檔案清單。
+        <strong>台灣美光絕食目前名列全球進行中第 2 位：</strong>排除每週僅絕食一天的間歇式行動後，截至 2026 年 12 月 13 日，全球可核實仍在連續不間斷進行中的絕食共有 <strong>3 國</strong>：<strong>#1 美國 ICE 拘留設施（16+ 天）</strong>、<strong>#2 台灣桃園美光工會幹部（第 7 天／逾 135 小時）</strong>、<strong>#3 尼泊爾 Dr. Govinda KC 第 26 次絕食（第 3 天）</strong>。
       </div>
 
       <div class="hs-notice">
-        <strong>統計口徑與資料限制說明（更新至 2026/12/13）：</strong>
+        <strong>嚴格收錄標準與排序規則（更新至 2026/12/13）：</strong>
         <span id="hs-methodology"></span>
       </div>
 
       <div class="hs-kpi-grid">
-        <div class="hs-kpi-card">
-          <div class="hs-kpi-label">已核實上榜國家／地區</div>
-          <div class="hs-kpi-value" id="hs-kpi-countries">—</div>
-          <div class="hs-kpi-sub">2026 年具明確絕食紀錄</div>
+        <div class="hs-kpi-card is-alert">
+          <div class="hs-kpi-label">目前不間斷進行中（第一順位）</div>
+          <div class="hs-kpi-value" id="hs-kpi-ongoing">—</div>
+          <div class="hs-kpi-sub">美國 16+ 天 · 台灣第 7 天 · 尼泊爾第 3 天</div>
         </div>
         <div class="hs-kpi-card">
-          <div class="hs-kpi-label">公開紀錄場次／參與設施</div>
-          <div class="hs-kpi-value" id="hs-kpi-actions">—</div>
-          <div class="hs-kpi-sub">2026/1/1 – 12/13 最低可查證數</div>
+          <div class="hs-kpi-label">2026 連續絕食上榜</div>
+          <div class="hs-kpi-value" id="hs-kpi-countries">—</div>
+          <div class="hs-kpi-sub">排除每週一天與單日象徵性絕食</div>
+        </div>
+        <div class="hs-kpi-card">
+          <div class="hs-kpi-label">2026 最長連續紀錄</div>
+          <div class="hs-kpi-value" id="hs-kpi-longest">—</div>
+          <div class="hs-kpi-sub">希臘雅典 Prosfygika 反迫遷（已結束）</div>
         </div>
         <div class="hs-kpi-card">
           <div class="hs-kpi-label">涵蓋全球區域</div>
           <div class="hs-kpi-value" id="hs-kpi-regions">—</div>
           <div class="hs-kpi-sub">點擊下方區域長條可即時篩選</div>
         </div>
-        <div class="hs-kpi-card is-alert">
-          <div class="hs-kpi-label">12 月仍進行中</div>
-          <div class="hs-kpi-value" id="hs-kpi-ongoing">—</div>
-          <div class="hs-kpi-sub">包含台灣美光、伊朗、美國、尼泊爾、西班牙</div>
-        </div>
       </div>
 
       <div class="hs-overview-grid">
         <div class="hs-panel">
           <div class="hs-panel-head">
-            <div class="hs-panel-title">各地區 2026 絕食紀錄分佈</div>
-            <div class="hs-panel-cap">點擊地區即可篩選列表</div>
+            <div class="hs-panel-title">各地區 2026 連續絕食分佈</div>
+            <div class="hs-panel-cap">紅色長條代表該區有進行中絕食 · 點擊可篩選</div>
           </div>
           <div class="hs-bars" id="hs-region-bars"></div>
         </div>
@@ -497,7 +519,7 @@
         <div class="hs-panel">
           <div class="hs-panel-head">
             <div class="hs-panel-title">主要抗爭議題分類</div>
-            <div class="hs-panel-cap">依上榜國家／地區數統計</div>
+            <div class="hs-panel-cap">依 2026 不間斷絕食國家數統計</div>
           </div>
           <div class="hs-breakdown" id="hs-cat-breakdown"></div>
         </div>
@@ -518,8 +540,8 @@
             type="search"
             id="hs-search"
             class="hs-search"
-            placeholder="搜尋國家、事件、關鍵字（如：美光、ICE、監獄、工會）..."
-            aria-label="搜尋 2026 全球絕食抗議資料"
+            placeholder="搜尋國家、事件、關鍵字（如：美光、ICE、尼泊爾、希臘）..."
+            aria-label="搜尋 2026 全球連續絕食資料"
           />
         </div>
 
@@ -532,16 +554,15 @@
               <option value="all">全部議題</option>
             </select>
             <select id="hs-filter-status" class="hs-select" aria-label="依狀態篩選">
-              <option value="all">全部狀態</option>
-              <option value="進行中">進行中</option>
-              <option value="間歇發生">間歇發生</option>
-              <option value="已結束">已結束</option>
+              <option value="all">全部狀態（進行中＋已結束）</option>
+              <option value="進行中">僅看目前進行中</option>
+              <option value="已結束">僅看 2026 已結束</option>
             </select>
             <select id="hs-sort" class="hs-select" aria-label="排序方式">
-              <option value="count">排序：公開紀錄場次／設施數</option>
-              <option value="duration">排序：最長持續天數</option>
-              <option value="participants">排序：估計參與人數規模</option>
-              <option value="status">排序：進行中優先</option>
+              <option value="ongoing-then-days">預設排行：持續進行中優先 → 最長連續天數</option>
+              <option value="duration-only">純依最長連續天數（不分狀態）</option>
+              <option value="participants">依估計參與人數規模</option>
+              <option value="count">依公開紀錄場次／設施數</option>
             </select>
             <button type="button" id="hs-reset" class="hs-reset-btn">重設篩選</button>
           </div>
@@ -556,10 +577,10 @@
               <tr>
                 <th>名次</th>
                 <th>國家／地區</th>
-                <th>2026 公開紀錄量</th>
-                <th>主要議題</th>
-                <th>持續天數／節奏</th>
+                <th>連續絕食天數（不間斷）</th>
                 <th>狀態</th>
+                <th>主要議題</th>
+                <th>估計規模</th>
                 <th>詳情</th>
               </tr>
             </thead>
@@ -574,15 +595,15 @@
         <div class="hs-panel">
           <div class="hs-panel-head">
             <div class="hs-panel-title">未量化觀察名單（2026）</div>
-            <div class="hs-panel-cap">有通報但缺精確年度總數</div>
+            <div class="hs-panel-cap">有通報但缺核實連續天數</div>
           </div>
           <ul class="hs-context-list" id="hs-watchlist"></ul>
         </div>
 
         <div class="hs-panel">
           <div class="hs-panel-head">
-            <div class="hs-panel-title">口徑界線與排除項目</div>
-            <div class="hs-panel-cap">維持 2026 年度嚴格可比性</div>
+            <div class="hs-panel-title">排除項目（非不間斷絕食／非 2026）</div>
+            <div class="hs-panel-cap">嚴格排除每週一次與單日絕食</div>
           </div>
           <ul class="hs-context-list" id="hs-excluded"></ul>
         </div>

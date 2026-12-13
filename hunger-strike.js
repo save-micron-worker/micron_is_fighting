@@ -7,16 +7,16 @@
     region: "all",
     category: "all",
     status: "all",
-    sortBy: "count",
-    expandedIds: new Set(["taiwan", "iran", "united-states"])
+    sortBy: "ongoing-then-days",
+    expandedIds: new Set(["united-states", "taiwan"])
   };
 
   const els = {
     methodology: document.getElementById("hs-methodology"),
-    kpiCountries: document.getElementById("hs-kpi-countries"),
-    kpiActions: document.getElementById("hs-kpi-actions"),
-    kpiRegions: document.getElementById("hs-kpi-regions"),
     kpiOngoing: document.getElementById("hs-kpi-ongoing"),
+    kpiCountries: document.getElementById("hs-kpi-countries"),
+    kpiLongest: document.getElementById("hs-kpi-longest"),
+    kpiRegions: document.getElementById("hs-kpi-regions"),
     regionBars: document.getElementById("hs-region-bars"),
     catBreakdown: document.getElementById("hs-cat-breakdown"),
     searchInput: document.getElementById("hs-search"),
@@ -43,24 +43,24 @@
       .replace(/'/g, "&#39;");
   }
 
-  function statusClass(status) {
-    if (status === "進行中") return "hs-pill-ongoing";
-    if (status === "間歇發生") return "hs-pill-intermittent";
+  function statusClass(item) {
+    if (item.isOngoing) return "hs-pill-ongoing";
+    if (item.status.includes("待查")) return "hs-pill-intermittent";
     return "hs-pill-concluded";
   }
 
   function initStatic() {
     els.methodology.textContent = HS_META.methodologySummary;
 
-    const totalActions = HS_COUNTRIES.reduce((s, c) => s + c.documentedCount, 0);
+    const ongoingCount = HS_COUNTRIES.filter((c) => c.isOngoing).length;
     const regions = [...new Set(HS_COUNTRIES.map((c) => c.region))];
     const categories = [...new Set(HS_COUNTRIES.map((c) => c.category))];
-    const ongoingCountries = HS_COUNTRIES.filter((c) => c.status === "進行中").length;
+    const longest = Math.max(...HS_COUNTRIES.map((c) => c.continuousDays));
 
+    els.kpiOngoing.textContent = `${ongoingCount} 國進行中`;
     els.kpiCountries.textContent = `${HS_COUNTRIES.length} 國`;
-    els.kpiActions.textContent = `${totalActions}+`;
+    els.kpiLongest.textContent = `約 ${longest} 天`;
     els.kpiRegions.textContent = `${regions.length} 區`;
-    els.kpiOngoing.textContent = `${ongoingCountries} 國進行中`;
 
     regions.forEach((r) => {
       const opt = document.createElement("option");
@@ -99,34 +99,47 @@
       if (!map.has(item.region)) {
         map.set(item.region, {
           region: item.region,
-          totalCount: 0,
           countries: [],
-          ongoingCount: 0
+          ongoingCount: 0,
+          maxOngoingDays: 0,
+          maxDays: 0
         });
       }
       const entry = map.get(item.region);
-      entry.totalCount += item.documentedCount;
       entry.countries.push(item);
-      if (item.status === "進行中") entry.ongoingCount += 1;
+      if (item.isOngoing) {
+        entry.ongoingCount += 1;
+        if (item.continuousDays > entry.maxOngoingDays) entry.maxOngoingDays = item.continuousDays;
+      }
+      if (item.continuousDays > entry.maxDays) entry.maxDays = item.continuousDays;
     });
-    return [...map.values()].sort((a, b) => b.totalCount - a.totalCount);
+
+    // Rank regions by: 1) has ongoing strikes first (most ongoing / longest ongoing), 2) longest continuous days
+    return [...map.values()].sort(
+      (a, b) =>
+        (b.ongoingCount > 0 ? 1 : 0) - (a.ongoingCount > 0 ? 1 : 0) ||
+        b.maxOngoingDays - a.maxOngoingDays ||
+        b.maxDays - a.maxDays ||
+        b.countries.length - a.countries.length
+    );
   }
 
   function renderOverview() {
     const regions = getRegionalAggregation(HS_COUNTRIES);
-    const maxCount = Math.max(...regions.map((r) => r.totalCount), 1);
+    const maxCountries = Math.max(...regions.map((r) => r.countries.length), 1);
 
     els.regionBars.innerHTML = regions
       .map((r) => {
-        const pct = Math.max(5, Math.round((r.totalCount / maxCount) * 100));
+        const pct = Math.max(14, Math.round((r.countries.length / maxCountries) * 100));
         const active = state.region === r.region ? "is-active" : "";
+        const ongoingTag = r.ongoingCount > 0 ? ` · ${r.ongoingCount}進行中` : "";
         return `
         <div class="hs-bar-row ${active}" data-region="${escapeHtml(r.region)}" role="button" tabindex="0">
           <div class="hs-bar-name">${escapeHtml(r.region)}</div>
           <div class="hs-bar-track">
-            <div class="hs-bar-fill" style="width: ${pct}%"></div>
+            <div class="hs-bar-fill ${r.ongoingCount > 0 ? "is-ongoing-bar" : ""}" style="width: ${pct}%"></div>
           </div>
-          <div class="hs-bar-val">${r.totalCount}+（${r.countries.length}國）</div>
+          <div class="hs-bar-val">${r.countries.length}國${ongoingTag}</div>
         </div>`;
       })
       .join("");
@@ -181,7 +194,8 @@
     const list = HS_COUNTRIES.filter((item) => {
       if (state.region !== "all" && item.region !== state.region) return false;
       if (state.category !== "all" && item.category !== state.category) return false;
-      if (state.status !== "all" && item.status !== state.status) return false;
+      if (state.status === "進行中" && !item.isOngoing) return false;
+      if (state.status === "已結束" && item.isOngoing) return false;
       if (q) {
         const text = [
           item.country,
@@ -201,21 +215,19 @@
     });
 
     list.sort((a, b) => {
-      if (state.sortBy === "duration") {
-        return b.peakDurationDays - a.peakDurationDays || b.documentedCount - a.documentedCount;
+      if (state.sortBy === "duration-only") {
+        return b.continuousDays - a.continuousDays || (b.isOngoing ? 1 : 0) - (a.isOngoing ? 1 : 0);
       }
       if (state.sortBy === "participants") {
-        return b.estParticipants - a.estParticipants || b.documentedCount - a.documentedCount;
+        return b.estParticipants - a.estParticipants || b.continuousDays - a.continuousDays;
       }
-      if (state.sortBy === "status") {
-        const order = { "進行中": 0, "間歇發生": 1, "已結束": 2 };
-        return (order[a.status] ?? 9) - (order[b.status] ?? 9) || b.documentedCount - a.documentedCount;
+      if (state.sortBy === "count") {
+        return b.documentedCount - a.documentedCount || b.continuousDays - a.continuousDays;
       }
-      // Default: Documented count descending (Taiwan placed naturally at rank by count, with ongoing prioritized on tie)
-      const statusTie = { "進行中": 0, "間歇發生": 1, "已結束": 2 };
+      // Default: 1st Continuing (Ongoing) -> 2nd Longest continuous duration (days)
       return (
-        b.documentedCount - a.documentedCount ||
-        (statusTie[a.status] ?? 9) - (statusTie[b.status] ?? 9) ||
+        (b.isOngoing ? 1 : 0) - (a.isOngoing ? 1 : 0) ||
+        b.continuousDays - a.continuousDays ||
         b.estParticipants - a.estParticipants
       );
     });
@@ -228,57 +240,76 @@
       els.tbody.innerHTML = `
         <tr>
           <td colspan="7" class="hs-empty">
-            查無符合篩選條件的 2026 絕食紀錄，請嘗試清除篩選或更換關鍵字。
+            查無符合篩選條件的 2026 不間斷絕食紀錄，請嘗試重設篩選或更換關鍵字。
           </td>
         </tr>`;
       return;
     }
 
-    const maxCount = Math.max(...HS_COUNTRIES.map((c) => c.documentedCount), 1);
+    const maxDays = Math.max(...HS_COUNTRIES.map((c) => c.continuousDays), 1);
+    const showTierDividers = state.sortBy === "ongoing-then-days";
+    let renderedOngoingHeader = false;
+    let renderedConcludedHeader = false;
 
-    els.tbody.innerHTML = items
-      .map((item, idx) => {
-        const rank = idx + 1;
-        const topClass = rank <= 3 ? `top-${rank}` : "";
-        const isExpanded = state.expandedIds.has(item.id);
-        const twClass = item.isTaiwan ? "is-taiwan" : "";
-        const barPct = Math.max(
-          9,
-          Math.round((Math.log10(item.documentedCount + 1) / Math.log10(maxCount + 1)) * 100)
-        );
+    const rows = [];
 
-        const mainRow = `
-          <tr class="hs-data-row ${isExpanded ? "expanded" : ""} ${twClass}" data-id="${escapeHtml(item.id)}">
-            <td><span class="hs-rank ${topClass}">#${rank}</span></td>
-            <td>
-              <div class="hs-country-cell">
-                <span class="hs-country-name">
-                  ${escapeHtml(item.country)}
-                  ${item.isTaiwan ? '<span class="hs-tw-badge">美光絕食進行中</span>' : ""}
-                </span>
-                <span class="hs-country-sub">${escapeHtml(item.countryEn)} · ${escapeHtml(item.region)}</span>
+    items.forEach((item, idx) => {
+      if (showTierDividers) {
+        if (item.isOngoing && !renderedOngoingHeader) {
+          renderedOngoingHeader = true;
+          rows.push(`
+            <tr class="hs-tier-row hs-tier-ongoing">
+              <td colspan="7">第一順位：目前持續不間斷進行中（截至 2026/12/13，依連續絕食天數由長至短排序）</td>
+            </tr>`);
+        } else if (!item.isOngoing && !renderedConcludedHeader) {
+          renderedConcludedHeader = true;
+          rows.push(`
+            <tr class="hs-tier-row hs-tier-concluded">
+              <td colspan="7">第二順位：2026 年已結束之連續不間斷絕食（依最長連續絕食天數由長至短排序）</td>
+            </tr>`);
+        }
+      }
+
+      const rank = idx + 1;
+      const topClass = rank <= 3 ? `top-${rank}` : "";
+      const isExpanded = state.expandedIds.has(item.id);
+      const twClass = item.isTaiwan ? "is-taiwan" : "";
+      const barPct = Math.max(
+        10,
+        Math.round((Math.log10(item.continuousDays + 1) / Math.log10(maxDays + 1)) * 100)
+      );
+
+      rows.push(`
+        <tr class="hs-data-row ${isExpanded ? "expanded" : ""} ${twClass}" data-id="${escapeHtml(item.id)}">
+          <td><span class="hs-rank ${topClass}">#${rank}</span></td>
+          <td>
+            <div class="hs-country-cell">
+              <span class="hs-country-name">
+                ${escapeHtml(item.country)}
+                ${item.isTaiwan ? '<span class="hs-tw-badge">美光絕食進行中</span>' : ""}
+              </span>
+              <span class="hs-country-sub">${escapeHtml(item.countryEn)} · ${escapeHtml(item.region)}</span>
+            </div>
+          </td>
+          <td>
+            <div class="hs-metric-wrap">
+              <div class="hs-metric-val ${item.isOngoing ? "is-live" : ""}">${escapeHtml(item.durationDisplay)}</div>
+              <div class="hs-metric-track" title="${escapeHtml(item.durationNote)}">
+                <div class="hs-metric-fill ${item.isOngoing ? "is-tw" : ""}" style="width: ${barPct}%"></div>
               </div>
-            </td>
-            <td>
-              <div class="hs-metric-wrap">
-                <div class="hs-metric-val">${escapeHtml(item.countDisplay)}</div>
-                <div class="hs-metric-track" title="${escapeHtml(item.countUnit)}">
-                  <div class="hs-metric-fill ${item.isTaiwan ? "is-tw" : ""}" style="width: ${barPct}%"></div>
-                </div>
-              </div>
-            </td>
-            <td><span class="hs-pill hs-pill-cat">${escapeHtml(item.category)}</span></td>
-            <td class="hs-duration">${escapeHtml(item.peakDurationLabel)}</td>
-            <td><span class="hs-pill ${statusClass(item.status)}">${escapeHtml(item.status)}</span></td>
-            <td>
-              <button type="button" class="hs-expand-btn" aria-expanded="${isExpanded}">
-                ${isExpanded ? "收合詳情" : "查看檔案"}
-              </button>
-            </td>
-          </tr>`;
+            </div>
+          </td>
+          <td><span class="hs-pill ${statusClass(item)}">${escapeHtml(item.status)}</span></td>
+          <td><span class="hs-pill hs-pill-cat">${escapeHtml(item.category)}</span></td>
+          <td class="hs-duration">${escapeHtml(item.estParticipantsLabel)}</td>
+          <td>
+            <button type="button" class="hs-expand-btn" aria-expanded="${isExpanded}">
+              ${isExpanded ? "收合詳情" : "查看檔案"}
+            </button>
+          </td>
+        </tr>`);
 
-        if (!isExpanded) return mainRow;
-
+      if (isExpanded) {
         const incidentsHtml = item.incidents
           .map(
             (inc) => `
@@ -290,25 +321,25 @@
           )
           .join("");
 
-        const detailRow = `
+        rows.push(`
           <tr class="hs-detail-row">
             <td colspan="7">
               <div class="hs-dossier">
                 <p class="hs-dossier-summary">${escapeHtml(item.summary)}</p>
                 <div class="hs-dossier-meta">
-                  <span><strong>統計口徑：</strong>${escapeHtml(item.countUnit)}</span>
-                  <span><strong>估計規模：</strong>${escapeHtml(item.estParticipantsLabel)}</span>
+                  <span><strong>連續天數說明：</strong>${escapeHtml(item.durationNote)}</span>
+                  <span><strong>行動場次：</strong>${escapeHtml(item.countDisplay)}</span>
                   <span><strong>核心訴求：</strong>${escapeHtml(item.primaryDrivers)}</span>
                 </div>
                 <div class="hs-inc-grid">${incidentsHtml}</div>
                 <div class="hs-sources"><strong>引用來源與監督組織：</strong>${escapeHtml(item.sources.join(" · "))}</div>
               </div>
             </td>
-          </tr>`;
+          </tr>`);
+      }
+    });
 
-        return mainRow + detailRow;
-      })
-      .join("");
+    els.tbody.innerHTML = rows.join("");
 
     els.tbody.querySelectorAll("tr.hs-data-row").forEach((row) => {
       row.addEventListener("click", () => {
@@ -336,9 +367,14 @@
         const chips = r.countries
           .map(
             (c) =>
-              `<span class="hs-chip ${c.isTaiwan ? "is-tw" : ""}">${escapeHtml(c.country)}（${escapeHtml(c.countDisplay)}）</span>`
+              `<span class="hs-chip ${c.isOngoing ? "is-tw" : ""}">${escapeHtml(c.country)}（${escapeHtml(c.durationDisplay)}）</span>`
           )
           .join("");
+
+        const statText =
+          r.ongoingCount > 0
+            ? `${r.ongoingCount} 國進行中（最長 ${r.maxOngoingDays}+ 天）`
+            : `2026 最長 ${r.maxDays} 天（已結束）`;
 
         return `
           <article class="hs-reg-card">
@@ -347,10 +383,10 @@
                 <span class="hs-rank ${topClass}" style="margin-bottom: 6px;">#${idx + 1}</span>
                 <h3>${escapeHtml(r.region)}</h3>
               </div>
-              <div class="hs-reg-stat">${r.totalCount}+ 場次／設施</div>
+              <div class="hs-reg-stat ${r.ongoingCount > 0 ? "is-live" : ""}">${escapeHtml(statText)}</div>
             </div>
             <div class="hs-reg-sub">
-              涵蓋 <strong>${r.countries.length}</strong> 個上榜國家／地區 · 其中 <strong>${r.ongoingCount}</strong> 國有進行中絕食行動
+              涵蓋 <strong>${r.countries.length}</strong> 個 2026 不間斷絕食國家／地區 · 區內年度最長連續紀錄 <strong>${r.maxDays} 天</strong>
             </div>
             <div class="hs-chips">${chips}</div>
             <div style="margin-top: auto; padding-top: 8px;">
@@ -380,8 +416,8 @@
   function render() {
     renderOverview();
     const filtered = getFiltered();
-    const filteredActions = filtered.reduce((s, c) => s + c.documentedCount, 0);
-    els.resultsMeta.textContent = `顯示 ${filtered.length} / ${HS_COUNTRIES.length} 個國家與地區（合計 ${filteredActions}+ 筆公開紀錄）`;
+    const ongoingInView = filtered.filter((c) => c.isOngoing).length;
+    els.resultsMeta.textContent = `顯示 ${filtered.length} / ${HS_COUNTRIES.length} 個國家與地區（含 ${ongoingInView} 國目前不間斷進行中）`;
 
     if (state.view === "country") {
       els.countryView.hidden = false;
@@ -420,12 +456,12 @@
       state.region = "all";
       state.category = "all";
       state.status = "all";
-      state.sortBy = "count";
+      state.sortBy = "ongoing-then-days";
       els.searchInput.value = "";
       els.filterRegion.value = "all";
       els.filterCategory.value = "all";
       els.filterStatus.value = "all";
-      els.sortBy.value = "count";
+      els.sortBy.value = "ongoing-then-days";
       render();
     });
 
