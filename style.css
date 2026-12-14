@@ -318,8 +318,91 @@ footer {
   margin-top: 2rem;
 }
 
+/* 關係企業工會成立流程步驟卡 */
+.workflow-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+.wf-step {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 1rem;
+  align-items: start;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 5px solid #0f4c81;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+}
+.wf-step.wf-done {
+  border-left-color: #16a34a;
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+}
+.wf-step.wf-blocked {
+  border-left-color: #dc2626;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+.wf-step.wf-pending {
+  border-left-color: #d97706;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+.wf-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f4c81;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.84rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 7px;
+  text-align: center;
+}
+.wf-done .wf-badge { background: #16a34a; }
+.wf-blocked .wf-badge { background: #dc2626; }
+.wf-pending .wf-badge { background: #d97706; }
+.wf-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.3rem;
+}
+.wf-desc {
+  font-size: 0.9rem;
+  color: #334155;
+  margin-bottom: 0.45rem;
+}
+.wf-status {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+}
+.wf-done .wf-status { color: #15803d; border-color: #86efac; }
+.wf-blocked .wf-status { color: #b91c1c; border-color: #fca5a5; }
+.wf-pending .wf-status { color: #b45309; border-color: #fcd34d; }
+.wf-note {
+  margin-top: 1rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.88rem;
+  color: #1e3a8a;
+}
+
 @media (max-width: 768px) {
   .v-timeline::before { left: 16px; }
   .t-row { width: 100%; left: 0 !important; padding-left: 2.6rem; padding-right: 0; }
   .t-row.left .axis-dot, .t-row.right .axis-dot { left: 9px; right: auto; }
+  .wf-step { grid-template-columns: 1fr; gap: 0.5rem; }
 }
