@@ -11,7 +11,8 @@
     expandedIds: new Set(["united-states", "taiwan"])
   };
 
-  const TAIWAN_STRIKE_START_MS = Date.parse("2026-12-07T10:00:00+08:00");
+  const TAIWAN_FIXED_CLOCK = "168:00:00";
+  const TAIWAN_FIXED_BREAKDOWN = "累計滿 7 天（共 7 天 0 小時 00 分 00 秒）";
 
   const els = {
     liveClock: document.getElementById("hs-live-clock"),
@@ -47,34 +48,12 @@
       .replace(/'/g, "&#39;");
   }
 
-  function pad2(num) {
-    return String(num).padStart(2, "0");
-  }
-
-  function formatTaiwanElapsed() {
-    const diffSec = Math.max(0, Math.floor((Date.now() - TAIWAN_STRIKE_START_MS) / 1000));
-    const totalHours = Math.floor(diffSec / 3600);
-    const mins = Math.floor((diffSec % 3600) / 60);
-    const secs = diffSec % 60;
-    const days = Math.floor(totalHours / 24);
-    const remHours = totalHours % 24;
-    const dayNumber = days + 1;
-    const clockStr = `${totalHours}:${pad2(mins)}:${pad2(secs)}`;
-    const breakdownStr = `第 ${dayNumber} 天（已連續 ${days} 天 ${remHours} 小時 ${pad2(mins)} 分 ${pad2(secs)} 秒）`;
-    return { clockStr, breakdownStr, dayNumber };
-  }
-
   function updateLiveTimers() {
-    if (typeof window.updateTaiwanHungerClock === "function") {
-      window.updateTaiwanHungerClock();
-      return;
-    }
-    const { clockStr, breakdownStr, dayNumber } = formatTaiwanElapsed();
-    if (els.liveClock) els.liveClock.textContent = clockStr;
-    if (els.liveBreakdown) els.liveBreakdown.textContent = breakdownStr;
+    if (els.liveClock) els.liveClock.textContent = TAIWAN_FIXED_CLOCK;
+    if (els.liveBreakdown) els.liveBreakdown.textContent = TAIWAN_FIXED_BREAKDOWN;
     const inlineClock = document.getElementById("hs-tw-inline-clock");
     if (inlineClock) {
-      inlineClock.textContent = `第 ${dayNumber} 天 · ${clockStr}`;
+      inlineClock.textContent = `滿 7 天 · ${TAIWAN_FIXED_CLOCK}`;
     }
   }
 
@@ -294,7 +273,7 @@
           renderedOngoingHeader = true;
           rows.push(`
             <tr class="hs-tier-row hs-tier-ongoing">
-              <td colspan="7">第一順位：目前持續不間斷進行中（截至 2026/12/13，依連續絕食天數由長至短排序）</td>
+              <td colspan="7">第一順位：目前持續不間斷進行中（截至 2026/12/14，依連續絕食天數由長至短排序）</td>
             </tr>`);
         } else if (!item.isOngoing && !renderedConcludedHeader) {
           renderedConcludedHeader = true;
@@ -321,7 +300,7 @@
             <div class="hs-country-cell">
               <span class="hs-country-name">
                 ${escapeHtml(item.country)}
-                ${item.isTaiwan ? '<span class="hs-tw-badge">美光絕食進行中</span>' : ""}
+                ${item.isTaiwan ? '<span class="hs-tw-badge">美光滿 7 天紀錄</span>' : ""}
               </span>
               <span class="hs-country-sub">${escapeHtml(item.countryEn)} · ${escapeHtml(item.region)}</span>
             </div>
@@ -520,7 +499,4 @@
   bindEvents();
   render();
   updateLiveTimers();
-  if (typeof window.updateTaiwanHungerClock !== "function") {
-    setInterval(updateLiveTimers, 1000);
-  }
 })();
