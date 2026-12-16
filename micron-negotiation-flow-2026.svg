@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="870" viewBox="0 0 1520 870">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.07"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <style>
+      .font { font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1520" height="870" fill="#f8fafc" rx="14"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1520" height="84" fill="#ffffff"/>
+  <rect x="0" y="0" width="1520" height="5" fill="#0f4c81"/>
+  <line x1="0" y1="84" x2="1520" y2="84" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="40" y="40" class="font" font-size="22" font-weight="800" fill="#0f172a">2026 台灣美光勞資協議推演 Flow（a. 簽 vs. b. 不簽）</text>
+  <text x="40" y="65" class="font" font-size="13" fill="#475569">彙整自 12/14 美國商會前記者會、台中廠 4,907 人意向調查（98.2% 反對）與 12/18 第四次調解關鍵脈絡 ｜ 更新：2026/12/15</text>
+
+  <!-- Legend -->
+  <g transform="translate(1070, 32)">
+    <rect x="0" y="0" width="12" height="12" rx="3" fill="#0f4c81"/>
+    <text x="18" y="11" class="font" font-size="12" font-weight="700" fill="#334155">主軸／團結</text>
+    <rect x="98" y="0" width="12" height="12" rx="3" fill="#dc2626"/>
+    <text x="116" y="11" class="font" font-size="12" font-weight="700" fill="#334155">核心爭議／風險</text>
+    <rect x="218" y="0" width="12" height="12" rx="3" fill="#d97706"/>
+    <text x="236" y="11" class="font" font-size="12" font-weight="700" fill="#334155">提醒／過渡</text>
+    <rect x="316" y="0" width="12" height="12" rx="3" fill="#16a34a"/>
+    <text x="334" y="11" class="font" font-size="12" font-weight="700" fill="#334155">雙贏解方</text>
+  </g>
+
+  <!-- Connector Paths -->
+  <g fill="none" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#arrow)">
+    <!-- root -> a. 簽 & b. 不簽 -->
+    <path d="M 270 414 C 295 414, 295 254, 316 254"/>
+    <path d="M 270 414 C 295 414, 295 574, 316 574"/>
+
+    <!-- a. 簽 -> sign-1, sign-2, sign-3 -->
+    <path d="M 555 254 C 580 254, 580 152, 601 152"/>
+    <path d="M 555 254 C 580 254, 580 254, 601 254"/>
+    <path d="M 555 254 C 580 254, 580 356, 601 356"/>
+
+    <!-- b. 不簽 -> nosign-reason -->
+    <path d="M 555 574 L 601 574"/>
+
+    <!-- nosign-reason -> nosign-path-1 & nosign-path-2 -->
+    <path d="M 860 574 C 885 574, 885 472, 906 472"/>
+    <path d="M 860 574 C 885 574, 885 676, 906 676"/>
+
+    <!-- nosign-path-2 -> 2a, 2b, 2c -->
+    <path d="M 1165 676 C 1190 676, 1190 574, 1211 574"/>
+    <path d="M 1165 676 L 1211 676"/>
+    <path d="M 1165 676 C 1190 676, 1190 778, 1211 778"/>
+  </g>
+
+  <!-- Depth 0: Root -->
+  <g transform="translate(40, 372)" filter="url(#cardShadow)">
+    <rect width="230" height="84" rx="10" fill="#ffffff" stroke="#0f4c81" stroke-width="2"/>
+    <rect width="7" height="84" rx="3" fill="#0f4c81"/>
+    <rect x="16" y="11" width="42" height="20" rx="5" fill="#0f4c81"/>
+    <text x="37" y="25" text-anchor="middle" class="font" font-size="11.5" font-weight="800" fill="#ffffff">起點</text>
+    <text x="66" y="25" class="font" font-size="11" font-weight="700" fill="#64748b">12/18 第四次調解</text>
+    <text x="16" y="50" class="font" font-size="13.5" font-weight="800" fill="#0f172a">美光資方 10 點協議方案：</text>
+    <text x="16" y="70" class="font" font-size="13.5" font-weight="800" fill="#0f4c81">簽？還是不簽？</text>
+  </g>
+
+  <!-- Depth 1: a. 簽 -->
+  <g transform="translate(320, 212)" filter="url(#cardShadow)">
+    <rect width="235" height="84" rx="10" fill="#fffdf7" stroke="#d97706" stroke-width="1.8"/>
+    <rect width="7" height="84" rx="3" fill="#d97706"/>
+    <rect x="16" y="11" width="46" height="20" rx="5" fill="#d97706"/>
+    <text x="39" y="25" text-anchor="middle" class="font" font-size="11.5" font-weight="800" fill="#ffffff">a. 簽</text>
+    <text x="70" y="25" class="font" font-size="11" font-weight="700" fill="#b45309">風險路徑</text>
+    <text x="16" y="50" class="font" font-size="13" font-weight="800" fill="#0f172a">接受資方原版 10 點協議方案</text>
+    <text x="16" y="70" class="font" font-size="11.5" fill="#64748b">表面結案，但承受黑箱與放棄爭議權代價</text>
+  </g>
+
+  <!-- Depth 1: b. 不簽 -->
+  <g transform="translate(320, 532)" filter="url(#cardShadow)">
+    <rect width="235" height="84" rx="10" fill="#fffafb" stroke="#dc2626" stroke-width="2"/>
+    <rect width="7" height="84" rx="3" fill="#dc2626"/>
+    <rect x="16" y="11" width="56" height="20" rx="5" fill="#dc2626"/>
+    <text x="44" y="25" text-anchor="middle" class="font" font-size="11.5" font-weight="800" fill="#ffffff">b. 不簽</text>
+    <text x="80" y="25" class="font" font-size="11" font-weight="700" fill="#b91c1c">目前主流立場</text>
+    <text x="16" y="50" class="font" font-size="13" font-weight="800" fill="#0f172a">拒絕簽署原版方案</text>
+    <text x="16" y="70" class="font" font-size="12" font-weight="700" fill="#b91c1c">因為第 7–10 條等不平等條款</text>
+  </g>
+
+  <!-- Depth 2 (under a. 簽): sign-1 -->
+  <g transform="translate(605, 110)" filter="url(#cardShadow)">
+    <rect width="255" height="84" rx="10" fill="#fffdf7" stroke="#d97706" stroke-width="1.5"/>
+    <rect width="7" height="84" rx="3" fill="#d97706"/>
+    <rect x="16" y="11" width="60" height="20" rx="5" fill="#d97706"/>
+    <text x="46" y="25" text-anchor="middle" class="font" font-size="11" font-weight="800" fill="#ffffff">立即影響</text>
+    <text x="84" y="25" class="font" font-size="11" font-weight="700" fill="#b45309">制度黑箱</text>
+    <text x="16" y="50" class="font" font-size="12.5" font-weight="800" fill="#0f172a">獎金計算公式仍不公開</text>
+    <text x="16" y="70" class="font" font-size="11.5" fill="#475569">非《團體協約法》保障團協，資方片面解釋</text>
+  </g>
+
+  <!-- Depth 2 (under a. 簽): sign-2 -->
+  <g transform="translate(605, 212)" filter="url(#cardShadow)">
+    <rect width="255" height="84" rx="10" fill="#fffafb" stroke="#dc2626" stroke-width="1.5"/>
+    <rect width="7" height="84" rx="3" fill="#dc2626"/>
+    <rect x="16" y="11" width="60" height="20" rx="5" fill="#dc2626"/>
+    <text x="46" y="25" text-anchor="middle" class="font" font-size="11" font-weight="800" fill="#ffffff">長期代價</text>
+    <text x="84" y="25" class="font" font-size="11" font-weight="700" fill="#b91c1c">第 7–10 條效應</text>
+    <text x="16" y="50" class="font" font-size="12.5" font-weight="800" fill="#0f172a">綁死「8+2 年禁罷工」和平義務</text>
+    <text x="16" y="70" class="font" font-size="11.5" fill="#475569">加上「12 個月冷卻期」，卡死 90 天裁決時效</text>
+  </g>
+
+  <!-- Depth 2 (under a. 簽): sign-3 -->
+  <g transform="translate(605, 314)" filter="url(#cardShadow)">
+    <rect width="255" height="84" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <rect width="7" height="84" rx="3" fill="#64748b"/>
+    <rect x="16" y="11" width="60" height="20" rx="5" fill="#475569"/>
+    <text x="46" y="25" text-anchor="middle" class="font" font-size="11" font-weight="800" fill="#ffffff">基層反彈</text>
+    <text x="84" y="25" class="font" font-size="11" font-weight="700" fill="#475569">台中 98.2% 反對前例</text>
+    <text x="16" y="50" class="font" font-size="12.5" font-weight="800" fill="#0f172a">引發會員分裂與信任危機</text>
+    <text x="16" y="70" class="font" font-size="11.5" fill="#475569">台中 4,907 人投票中 4,822 票反對 10/21 方案</text>
+  </g>
+
+  <!-- Depth 2 (under b. 不簽): nosign-reason -->
+  <g transform="translate(605, 532)" filter="url(#cardShadow)">
+    <rect width="255" height="84" rx="10" fill="#fffafb" stroke="#dc2626" stroke-width="1.8"/>
+    <rect width="7" height="84" rx="3" fill="#dc2626"/>
+    <rect x="16" y="11" width="60" height="20" rx="5" fill="#dc2626"/>
+    <text x="46" y="25" text-anchor="middle" class="font" font-size="11" font-weight="800" fill="#ffffff">關鍵卡點</text>
+    <text x="84" y="25" class="font" font-size="11" font-weight="700" fill="#b91c1c">核心紅線</text>
+    <text x="16" y="50" class="font" font-size="12.5" font-weight="800" fill="#0f172a">第 7–10 條：8+2 年和平義務</text>
+    <text x="16" y="70" class="font" font-size="11.5" fill="#475569">12 個月冷卻期與言論限制（1,567 票反對）</text>
+  </g>
+
+  <!-- Depth 3: nosign-path-1 -->
+  <g transform="translate(910, 430)" filter="url(#cardShadow)">
+    <rect width="255" height="84" rx="10" fill="#f8fffb" stroke="#16a34a" stroke-width="1.8"/>
+    <rect width="7" height="84" rx="3" fill="#16a34a"/>
+    <rect x="16" y="11" width="114" height="20" rx="5" fill="#16a34a"/>
+    <text x="73" y="25" text-anchor="middle" class="font" font-size="11" font-weight="800" fill="#ffffff">走向 1｜調解成功</text>
+    <text x="138" y="25" class="font" font-size="11" font-weight="700" fill="#15803d">雙贏解方</text>
+    <text x="16" y="50" class="font" font-size="12.5" font-weight="800" fill="#0f172a">資方刪第 7–10 條並公開公式</text>
+    <text x="16" y="70" class="font" font-size="11.5" fill="#475569">12/18 簽訂對等團體協約，爭議落幕</text>
+  </g>
+
+  <!-- Depth 3: nosign-path-2 -->
+  <g transform="translate(910, 634)" filter="url(#cardShadow)">
+    <rect width="255" height="84" rx="10" fill="#fffafb" stroke="#dc2626" stroke-width="1.8"/>
+    <rect width="7" height="84" rx="3" fill="#dc2626"/>
+    <rect x="16" y="11" width="114" height="20" rx="5" fill="#dc2626"/>
+    <text x="73" y="25" text-anchor="middle" class="font" font-size="11" font-weight="800" fill="#ffffff">走向 2｜調解破局</text>
+    <text x="138" y="25" class="font" font-size="11" font-weight="700" fill="#b91c1c">衝突升級</text>
+    <text x="16" y="50" class="font" font-size="12.5" font-weight="800" fill="#0f172a">資方仍踩死原版 10 點草案</text>
+    <text x="16" y="70" class="font" font-size="11.5" fill="#475569">12/18 第四次調解破局 → 啟動多元救濟</text>
+  </g>
+
+  <!-- Depth 4: 行動 A -->
+  <g transform="translate(1215, 532)" filter="url(#cardShadow)">
+    <rect width="265" height="84" rx="10" fill="#fffdf7" stroke="#d97706" stroke-width="1.5"/>
+    <rect width="7" height="84" rx="3" fill="#d97706"/>
+    <rect x="16" y="11" width="52" height="20" rx="5" fill="#d97706"/>
+    <text x="42" y="25" text-anchor="middle" class="font" font-size="11" font-weight="800" fill="#ffffff">行動 A</text>
+    <text x="76" y="25" class="font" font-size="11" font-weight="700" fill="#b45309">法定爭議權</text>
+    <text x="16" y="50" class="font" font-size="12.5" font-weight="800" fill="#0f172a">依法啟動爭議程序與罷工投票</text>
+    <text x="16" y="70" class="font" font-size="11.5" fill="#475569">未簽禁罷工條款，守住台灣勞動三權</text>
+  </g>
+
+  <!-- Depth 4: 行動 B -->
+  <g transform="translate(1215, 634)" filter="url(#cardShadow)">
+    <rect width="265" height="84" rx="10" fill="#ffffff" stroke="#0f4c81" stroke-width="1.5"/>
+    <rect width="7" height="84" rx="3" fill="#0f4c81"/>
+    <rect x="16" y="11" width="52" height="20" rx="5" fill="#0f4c81"/>
+    <text x="42" y="25" text-anchor="middle" class="font" font-size="11" font-weight="800" fill="#ffffff">行動 B</text>
+    <text x="76" y="25" class="font" font-size="11" font-weight="700" fill="#0f4c81">8,817 人跨廠團結</text>
+    <text x="16" y="50" class="font" font-size="12.5" font-weight="800" fill="#0f172a">促成「關係企業工會」核發證書</text>
+    <text x="16" y="70" class="font" font-size="11.5" fill="#475569">追蹤經濟部認定回函與桃市府發證進度</text>
+  </g>
+
+  <!-- Depth 4: 行動 C -->
+  <g transform="translate(1215, 736)" filter="url(#cardShadow)">
+    <rect width="265" height="84" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <rect width="7" height="84" rx="3" fill="#64748b"/>
+    <rect x="16" y="11" width="52" height="20" rx="5" fill="#475569"/>
+    <text x="42" y="25" text-anchor="middle" class="font" font-size="11" font-weight="800" fill="#ffffff">行動 C</text>
+    <text x="76" y="25" class="font" font-size="11" font-weight="700" fill="#475569">呼應美國 301 調查</text>
+    <text x="16" y="50" class="font" font-size="12.5" font-weight="800" fill="#0f172a">國際與法制雙軌施壓</text>
+    <text x="16" y="70" class="font" font-size="11.5" fill="#475569">美國商會／AIT 反映 ＋ 不當勞動行為裁決</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="40" y="852" class="font" font-size="11.5" fill="#94a3b8">save-micron-worker / micron_is_fighting — 2026 台灣美光勞資爭議推演決策樹（SVG 向量圖檔）</text>
+</svg>

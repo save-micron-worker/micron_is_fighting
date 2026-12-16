@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>協商走向推演 Flow｜2026 台灣美光勞資爭議</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    [hidden] { display: none !important; }
+
+    .fl-edit-bar {
+      background: #eff6ff;
+      border: 2px dashed #2563eb;
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .fl-edit-bar-text {
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+    .fl-edit-bar-text strong { color: #1d4ed8; }
+    .fl-edit-bar-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .fl-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.9rem;
+      padding: 0.85rem 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+    }
+    .fl-toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      flex: 1;
+    }
+    .fl-search {
+      flex: 1;
+      min-width: 190px;
+      max-width: 310px;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      background: #ffffff;
+    }
+    .fl-search:focus { outline: 2px solid rgba(15, 76, 129, 0.25); border-color: #0f4c81; }
+    .fl-stats {
+      font-size: 0.81rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .fl-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      padding: 0.38rem 0.72rem;
+      border-radius: 6px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .fl-btn:hover { background: #e2e8f0; color: #0f172a; }
+    .fl-btn-primary {
+      background: #0f4c81;
+      color: #ffffff;
+      border-color: #0f4c81;
+    }
+    .fl-btn-primary:hover { background: #0c3b64; color: #ffffff; }
+    .fl-btn-add {
+      background: #f0fdf4;
+      color: #15803d;
+      border-color: #86efac;
+    }
+    .fl-btn-add:hover { background: #16a34a; color: #ffffff; border-color: #16a34a; }
+    .fl-btn-del {
+      background: #fff1f2;
+      color: #be123c;
+      border-color: #fda4af;
+    }
+    .fl-btn-del:hover { background: #dc2626; color: #ffffff; border-color: #dc2626; }
+
+    .fl-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: 0.5rem 0 0.75rem;
+    }
+    .fl-view-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .fl-view-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      padding: 0.34rem 0.72rem;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .fl-view-btn.active {
+      background: #0f4c81;
+      color: #ffffff;
+    }
+
+    /* Breadcrumb path tracer */
+    .fl-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.65rem 0.9rem;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 1.15rem;
+      font-size: 0.82rem;
+    }
+    .fl-bc-label { font-weight: 800; color: #475569; margin-right: 0.15rem; }
+    .fl-bc-sep { color: #94a3b8; font-weight: 700; }
+    .fl-bc-item {
+      border: none;
+      background: #ffffff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .fl-bc-item:hover { background: #e2e8f0; }
+    .fl-bc-item.is-current {
+      background: #0f4c81;
+      color: #ffffff;
+      border-color: #0f4c81;
+    }
+
+    /* Tree Flow Layout with Connector Lines */
+    .fl-canvas {
+      padding: 0.25rem 0 0.5rem;
+    }
+    .fl-branch {
+      position: relative;
+    }
+    .fl-children {
+      position: relative;
+      margin-left: 1.65rem;
+      padding-left: 1.35rem;
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-left: 2px solid #cbd5e1;
+    }
+    .fl-children > .fl-branch::before {
+      content: "";
+      position: absolute;
+      left: -1.35rem;
+      top: 1.55rem;
+      width: 1.35rem;
+      height: 2px;
+      background: #cbd5e1;
+    }
+    .fl-children > .fl-branch::after {
+      content: "";
+      position: absolute;
+      left: -0.22rem;
+      top: 1.32rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    /* Node Cards */
+    .fl-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #0f4c81;
+      border-radius: 10px;
+      padding: 0.95rem 1.15rem;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .fl-card:hover {
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+    }
+    .fl-card.is-on-path {
+      border-color: #93c5fd;
+    }
+    .fl-card.is-selected {
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.18);
+    }
+    .fl-card.is-match {
+      background: #fefce8;
+      border-color: #facc15;
+    }
+
+    /* Tones */
+    .fl-card.tone-blue { border-left-color: #0f4c81; }
+    .fl-card.tone-red { border-left-color: #dc2626; background: #fffafb; }
+    .fl-card.tone-green { border-left-color: #16a34a; background: #f8fffb; }
+    .fl-card.tone-amber { border-left-color: #d97706; background: #fffdf7; }
+    .fl-card.tone-gray { border-left-color: #64748b; }
+
+    .fl-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+    .fl-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .fl-branch-pill {
+      display: inline-block;
+      padding: 0.16rem 0.62rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #0f4c81;
+      color: #ffffff;
+    }
+    .tone-red .fl-branch-pill { background: #dc2626; }
+    .tone-green .fl-branch-pill { background: #16a34a; }
+    .tone-amber .fl-branch-pill { background: #d97706; }
+    .tone-gray .fl-branch-pill { background: #475569; }
+
+    .fl-tag-pill {
+      display: inline-block;
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .fl-toggle-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f4c81;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .fl-toggle-btn:hover { background: #0f4c81; color: #ffffff; border-color: #0f4c81; }
+    .fl-leaf-hint {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .fl-card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.3rem;
+      line-height: 1.4;
+    }
+    .fl-card-note {
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .fl-edit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .fl-empty {
+      padding: 2rem;
+      text-align: center;
+      color: #64748b;
+    }
+
+    .fl-guide-box {
+      margin-top: 1.5rem;
+      padding: 0.95rem 1.15rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+    .fl-guide-box code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+
+    /* Modal */
+    .fl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .fl-modal {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 500px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+    .fl-modal h3 {
+      font-size: 1.08rem;
+      color: #0f172a;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .fl-field {
+      margin-bottom: 0.8rem;
+    }
+    .fl-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.28rem;
+    }
+    .fl-field input,
+    .fl-field select,
+    .fl-field textarea {
+      width: 100%;
+      padding: 0.5rem 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: #0f172a;
+    }
+    .fl-field textarea { min-height: 82px; resize: vertical; }
+    .fl-modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .fl-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.65rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1200;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    .fl-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .fl-children {
+        margin-left: 0.65rem;
+        padding-left: 0.9rem;
+      }
+      .fl-children > .fl-branch::before {
+        left: -0.9rem;
+        width: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-block">
+      <div class="header-title">2026 台灣美光勞資爭議：謠言查核、訴求與大事記 <span class="arrows">&gt;&gt;</span></div>
+      <div class="header-summary">
+        <strong>現況速覽（更新至 12/16）：</strong>美光桃園工會與桃園市產業總工會於 12/14 結束 <strong>168 小時（滿 7 天）絕食</strong>、向美國商會與 AIT 提出「協商四大問題」後，正全力備戰 <strong>12/18 第四次勞資爭議調解</strong>（台中廠意向投票亦以 <strong>4,822 票、98.2%</strong> 否決 10/21 黑箱方案）。針對「關工」送件逾 <strong>50 天</strong>仍遭經濟部已讀不回破千小時，官方粉專（電子業產業工會）於 <strong>12/16 公開勞動部「105 年勞裁字第 55 號」裁決書</strong>，證實美光自己早曾明文承認台中廠為關係企業；同日工鬥亦公布破百家工會連署聲援。
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <a href="index.html" class="nav-link">一、謠言爭議 QA（事實查核）</a>
+      <a href="petitions.html" class="nav-link">二、核心訴求與糾紛起因</a>
+      <a href="timeline.html" class="nav-link">三、勞資協商與罷工大事記</a>
+      <a href="media.html" class="nav-link">四、財經輿論戰時間軸</a>
+      <a href="contact.html" class="nav-link">五、聯絡人與陳情窗口</a>
+      <a href="hunger-strike.html" class="nav-link">六、2026 全球絕食抗議排行</a>
+      <a href="flow.html" class="nav-link active">七、協商走向推演 Flow</a>
+    </nav>
+
+    <section class="context-card">
+      <h2>
+        <span class="section-badge">推演決策樹</span>
+        協商走向與「簽 vs. 不簽」分支推演 Flow
+        <span id="flow-updated" style="font-size:0.8rem; font-weight:600; color:#64748b; margin-left:0.4rem;"></span>
+      </h2>
+      <p class="lead-desc" id="flow-subtitle"></p>
+
+      <!-- Hidden ?edit=1 Owner Bar -->
+      <div class="fl-edit-bar" id="flow-edit-bar" hidden>
+        <div class="fl-edit-bar-text">
+          <strong>編輯模式已開啟（<code>?edit=1</code>）：</strong>
+          你可以在任意卡片點擊「＋ 新增下一層」無限擴充流程，修改會先暫存於本機瀏覽器；完成後請點右側「複製」或「下載」更新 GitHub 上的 <code>flow-data.js</code>。
+        </div>
+        <div class="fl-edit-bar-btns">
+          <button type="button" class="fl-btn fl-btn-primary" id="flow-copy-data">複製 flow-data.js</button>
+          <button type="button" class="fl-btn" id="flow-download-data">下載 flow-data.js</button>
+          <button type="button" class="fl-btn fl-btn-del" id="flow-reset-draft">還原正式版</button>
+        </div>
+      </div>
+
+      <div class="fl-toolbar">
+        <div class="fl-toolbar-left">
+          <div class="fl-view-switch" role="tablist" aria-label="切換 Flow 視圖">
+            <button type="button" class="fl-view-btn active" id="flow-tab-tree" role="tab" aria-selected="true">決策樹卡片</button>
+            <button type="button" class="fl-view-btn" id="flow-tab-svg" role="tab" aria-selected="false">箭頭流程圖（SVG）</button>
+          </div>
+          <input
+            type="search"
+            id="flow-search"
+            class="fl-search"
+            placeholder="搜尋節點或關鍵字（如：7-10 條、冷卻期、調解、罷工）..."
+            aria-label="搜尋 Flow 節點"
+          />
+          <button type="button" class="fl-btn" id="flow-expand-all">全部展開</button>
+          <button type="button" class="fl-btn" id="flow-collapse-deep">僅看第一層</button>
+          <button type="button" class="fl-btn fl-btn-primary" id="flow-export-svg">匯出 SVG 圖檔</button>
+        </div>
+        <div class="fl-stats" id="flow-stats"></div>
+      </div>
+
+      <div class="fl-breadcrumb" id="flow-breadcrumb" aria-label="決策路徑追蹤"></div>
+
+      <div class="fl-canvas" id="flow-canvas"></div>
+      <div class="fl-svg-wrap" id="flow-svg-wrap" hidden></div>
+
+      <div class="fl-guide-box">
+        <strong>如何持續新增後續分支？</strong>
+        本頁採用資料與畫面分離設計（資料存於 <code>flow-data.js</code>）。網站維護者只要在網址後方加上 <code>?edit=1</code>（例如 <code>flow.html?edit=1</code>），即可開啟隱藏編輯按鈕，在任意節點底下無限新增分支，並一鍵複製或下載最新的 <code>flow-data.js</code> 上傳至 GitHub。
+      </div>
+    </section>
+
+    <footer>
+      資料彙整自公開新聞報導、調解紀錄與工會公開聲明，可直接部署於 GitHub Pages。
+    </footer>
+  </div>
+
+  <!-- Add / Edit Node Modal -->
+  <div class="fl-modal-backdrop" id="flow-modal-backdrop" hidden>
+    <div class="fl-modal" role="dialog" aria-modal="true" aria-labelledby="flow-modal-title">
+      <h3 id="flow-modal-title">新增下一層分支</h3>
+      <form id="flow-modal-form">
+        <div class="fl-field">
+          <label for="flow-input-branch">分支編號／標籤（例如：c. 折衷方案、走向 3、原因）</label>
+          <input type="text" id="flow-input-branch" placeholder="例：b-2. 新進展" />
+        </div>
+        <div class="fl-field">
+          <label for="flow-input-title">節點標題（必填）</label>
+          <input type="text" id="flow-input-title" required placeholder="例：12/18 資方提出新版折衷條款" />
+        </div>
+        <div class="fl-field">
+          <label for="flow-input-tag">狀態標籤（選填，例如：12/18 最新、關鍵紅線）</label>
+          <input type="text" id="flow-input-tag" placeholder="例：12/18 最新" />
+        </div>
+        <div class="fl-field">
+          <label for="flow-input-tone">卡片色調</label>
+          <select id="flow-input-tone">
+            <option value="blue">藍色（一般節點／重點）</option>
+            <option value="red">紅色（核心爭議／風險警示）</option>
+            <option value="green">綠色（正面解方／達成共識）</option>
+            <option value="amber">橘黃色（風險提醒／過渡階段）</option>
+            <option value="gray">灰色（背景補充／外部行動）</option>
+          </select>
+        </div>
+        <div class="fl-field">
+          <label for="flow-input-note">詳細說明（選填）</label>
+          <textarea id="flow-input-note" placeholder="輸入此分支的背景原因、條文細節或後續影響..."></textarea>
+        </div>
+        <div class="fl-modal-actions">
+          <button type="button" class="fl-btn" id="flow-modal-cancel">取消</button>
+          <button type="submit" class="fl-btn fl-btn-primary">儲存節點</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="fl-toast" id="flow-toast" role="status" aria-live="polite"></div>
+
+  <script src="flow-data.js?v=20261215-2"></script>
+  <script src="flow.js?v=20261215-2"></script>
+</body>
+</html>
