@@ -331,6 +331,31 @@
       display: inline-block;
     }
 
+    /* Remark Callout */
+    .dt-remark {
+      margin-top: 1.05rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #0f4c81;
+      border-radius: 10px;
+      padding: 0.9rem 1.15rem;
+      font-size: 0.92rem;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    .dt-remark-title {
+      display: inline-block;
+      background: #0f4c81;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.12rem 0.55rem;
+      border-radius: 5px;
+      margin-right: 0.45rem;
+      vertical-align: middle;
+    }
+    .dt-remark strong { color: #0f4c81; }
+
     @media (max-width: 640px) {
       .premise-steps {
         grid-template-columns: 1fr;
@@ -544,6 +569,13 @@
         <span class="dt-legend-item"><span class="dt-dot" style="background:#d97706;"></span> 無條件上車</span>
         <span class="dt-legend-item"><span class="dt-dot" style="background:#dc2626;"></span> 觸法裁決 / 拒絕代價</span>
         <span class="dt-legend-item"><span class="dt-dash"></span> 回到起點</span>
+      </div>
+
+      <!-- Remark Callout -->
+      <div class="dt-remark">
+        <span class="dt-remark-title">備註</span>
+        上車簽約是公司與<strong>「個人」</strong>簽約，過去是與<strong>「工會」</strong>簽。<br />
+        <strong>個人簽約效力不因為你加入工會而喪失。</strong>
       </div>
     </section>
 
