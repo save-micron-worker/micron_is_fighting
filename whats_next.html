@@ -843,7 +843,7 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(drawTree);
     }
-    requestAnimationFrame(drawTree);
+    requestAnimationFrame(() => applySelection('root'));
   </script>
 </body>
 </html>
