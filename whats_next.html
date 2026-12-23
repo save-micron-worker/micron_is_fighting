@@ -6,6 +6,10 @@
   <title>whats_next｜2026 台灣美光勞資爭議</title>
   <link rel="stylesheet" href="style.css" />
   <style>
+    .container {
+      max-width: 1180px;
+    }
+
     /* Premise / Prerequisite Banner */
     .premise-banner {
       background: #fffbeb;
@@ -134,8 +138,8 @@
     }
     .dt-stage {
       position: relative;
-      min-width: 760px;
-      padding-right: 56px;
+      min-width: 980px;
+      padding-right: 54px;
       padding-top: 6px;
       padding-bottom: 6px;
     }
@@ -168,8 +172,8 @@
     }
     .dt-subtrees {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 32px;
+      grid-template-columns: 1.48fr 1fr;
+      gap: 28px;
       align-items: start;
     }
     .dt-branch {
@@ -178,11 +182,20 @@
       gap: 48px;
       min-width: 0;
     }
+    .dt-sub-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
     .dt-grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+      gap: 12px;
       align-items: stretch;
+    }
+    .dt-grid-2.tight {
+      gap: 10px;
     }
     .dt-col-2 {
       grid-column: 2;
@@ -195,24 +208,27 @@
       background: #ffffff;
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
-      padding: 0.78rem 0.9rem;
+      padding: 0.72rem 0.82rem;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.35rem;
+      gap: 0.3rem;
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
       transition: transform 0.16s ease, opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
+    .tree-node.compact {
+      padding: 0.65rem 0.72rem;
+    }
     .tree-node:hover { transform: translateY(-1px); }
     .tree-node.center-node { text-align: center; align-items: center; }
-    .tree-node.max-root { max-width: 420px; }
-    .tree-node.max-mid { max-width: 300px; }
+    .tree-node.max-root { max-width: 460px; }
+    .tree-node.max-mid { max-width: 320px; }
     .tree-node.pill-node {
       width: auto;
       border-radius: 999px;
-      padding: 0.5rem 1.25rem;
+      padding: 0.5rem 1.15rem;
       align-items: center;
       text-align: center;
     }
@@ -225,7 +241,7 @@
     .tree-node.h-error:hover { border-color: #dc2626; }
 
     .node-kicker {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       line-height: 1.35;
     }
@@ -241,23 +257,25 @@
       border-radius: 999px;
     }
     .node-title {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: #0f172a;
       line-height: 1.4;
     }
+    .node-title-sm { font-size: 0.85rem; }
     .node-title-lg { font-size: 1.02rem; }
     .node-desc {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: #475569;
-      line-height: 1.5;
+      line-height: 1.48;
       border-top: 1px solid #e2e8f0;
-      padding-top: 0.45rem;
-      margin-top: 0.25rem;
+      padding-top: 0.42rem;
+      margin-top: 0.2rem;
+      width: 100%;
     }
 
     /* Highlight / Dim States */
-    .dimmed { opacity: 0.25; }
+    .dimmed { opacity: 0.24; }
     .node-active-primary {
       border-color: #0f4c81 !important;
       box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.22);
@@ -281,9 +299,9 @@
     .edge-pill {
       position: absolute;
       transform: translate(-50%, -50%);
-      padding: 0.14rem 0.52rem;
+      padding: 0.14rem 0.5rem;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 800;
       line-height: 1.2;
       border: 1.5px solid #cbd5e1;
@@ -458,7 +476,7 @@
             <div class="dt-center">
               <button id="node-root" data-node="root" type="button" class="tree-node center-node max-root b-primary">
                 <div class="node-kicker"><span class="k-pill">起點 · 1st</span></div>
-                <div class="node-title node-title-lg">我就是要在 1/29 拿到季獎金？</div>
+                <div class="node-title node-title-lg">我非常想要獎金，也願意賣出勞權來換</div>
               </button>
             </div>
 
@@ -474,34 +492,64 @@
                   </button>
                 </div>
 
-                <!-- L3: 1/29 觀察 -->
+                <!-- L3: 加回工會？ -->
                 <div class="dt-center">
-                  <button id="node-obs" data-node="obs" type="button" class="tree-node center-node max-mid b-primary">
-                    <div class="node-kicker k-primary">下一步 · 檢核點</div>
-                    <div class="node-title">1/29 觀察是否有獎金入帳？</div>
+                  <button id="node-rejoin" data-node="rejoin" type="button" class="tree-node center-node max-mid b-primary">
+                    <div class="node-kicker k-primary">下一步 · 工會身分</div>
+                    <div class="node-title">加回工會？</div>
+                    <div class="node-desc">需理監事同意後，並滿足些條件即可加回。</div>
                   </button>
                 </div>
 
-                <!-- L4: obs-Y vs obs-N1 -->
-                <div class="dt-grid-2">
-                  <button id="node-obs-y" data-node="obs-y" type="button" class="tree-node h-success">
-                    <div class="node-kicker k-success">Y · 有獎金入帳</div>
-                    <div class="node-title">持續追查是否適用新制度</div>
-                  </button>
-
-                  <button id="node-obs-n1" data-node="obs-n1" type="button" class="tree-node h-error">
-                    <div class="node-kicker k-error">N · 未入帳 / 差別待遇</div>
-                    <div class="node-title">公司已經觸犯「不當勞動行為」</div>
-                  </button>
-                </div>
-
-                <!-- L5: obs-N2 -->
-                <div class="dt-grid-2">
-                  <div class="dt-col-2">
-                    <button id="node-obs-n2" data-node="obs-n2" type="button" class="tree-node b-error">
-                      <div class="node-kicker k-error">救濟行動</div>
-                      <div class="node-title">團體申請「不當勞動行為」裁決</div>
+                <!-- L4+: Split into Y (加回工會) vs N (不加回工會) -->
+                <div class="dt-sub-pair">
+                  <!-- Sub-branch L-Y: 加回工會後 -> 1/29 觀察 -->
+                  <div class="dt-branch">
+                    <button id="node-obs" data-node="obs" type="button" class="tree-node center-node b-primary">
+                      <div class="node-kicker k-primary">Y · 加回工會</div>
+                      <div class="node-title node-title-sm">1/29 觀察是否有獎金入帳？</div>
                     </button>
+
+                    <div class="dt-grid-2 tight">
+                      <button id="node-obs-y" data-node="obs-y" type="button" class="tree-node compact h-success">
+                        <div class="node-kicker k-success">Y · 有入帳</div>
+                        <div class="node-title node-title-sm">持續追查是否適用新制度</div>
+                      </button>
+
+                      <button id="node-obs-n1" data-node="obs-n1" type="button" class="tree-node compact h-error">
+                        <div class="node-kicker k-error">N · 未入帳</div>
+                        <div class="node-title node-title-sm">公司已經觸犯「不當勞動行為」</div>
+                      </button>
+                    </div>
+
+                    <div class="dt-grid-2 tight">
+                      <div class="dt-col-2">
+                        <button id="node-obs-n2" data-node="obs-n2" type="button" class="tree-node compact b-error">
+                          <div class="node-kicker k-error">救濟行動</div>
+                          <div class="node-title node-title-sm">團體申請「不當勞動行為」裁決</div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Sub-branch L-N: 不加回工會 -> 1/29 觀察 -->
+                  <div class="dt-branch">
+                    <button id="node-obs-solo" data-node="obs-solo" type="button" class="tree-node center-node b-primary">
+                      <div class="node-kicker k-primary">N · 不加回工會</div>
+                      <div class="node-title node-title-sm">1/29 觀察是否有獎金入帳？</div>
+                    </button>
+
+                    <div class="dt-grid-2 tight">
+                      <button id="node-solo-y" data-node="solo-y" type="button" class="tree-node compact h-success">
+                        <div class="node-kicker k-success">Y · 拿到</div>
+                        <div class="node-title node-title-sm">拿到，神奇，也恭喜，拿到獎金</div>
+                      </button>
+
+                      <button id="node-solo-n" data-node="solo-n" type="button" class="tree-node compact h-error">
+                        <div class="node-kicker k-error">N · 沒拿到</div>
+                        <div class="node-title node-title-sm">沒拿到，自行救濟</div>
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -567,7 +615,7 @@
         <span class="dt-legend-item"><span class="dt-dot" style="background:#0f4c81;"></span> 決策 / 觀察檢核</span>
         <span class="dt-legend-item"><span class="dt-dot" style="background:#16a34a;"></span> 取得獎金 / 持續追查</span>
         <span class="dt-legend-item"><span class="dt-dot" style="background:#d97706;"></span> 無條件上車</span>
-        <span class="dt-legend-item"><span class="dt-dot" style="background:#dc2626;"></span> 觸法裁決 / 拒絕代價</span>
+        <span class="dt-legend-item"><span class="dt-dot" style="background:#dc2626;"></span> 觸法裁決 / 自行救濟 / 拒絕代價</span>
         <span class="dt-legend-item"><span class="dt-dash"></span> 回到起點</span>
       </div>
 
@@ -603,10 +651,14 @@
     const nodes = {
       root: document.getElementById('node-root'),
       '1n': document.getElementById('node-1n'),
+      rejoin: document.getElementById('node-rejoin'),
       obs: document.getElementById('node-obs'),
       'obs-y': document.getElementById('node-obs-y'),
       'obs-n1': document.getElementById('node-obs-n1'),
       'obs-n2': document.getElementById('node-obs-n2'),
+      'obs-solo': document.getElementById('node-obs-solo'),
+      'solo-y': document.getElementById('node-solo-y'),
+      'solo-n': document.getElementById('node-solo-n'),
       '1y': document.getElementById('node-1y'),
       '2y': document.getElementById('node-2y'),
       '2n': document.getElementById('node-2n'),
@@ -620,37 +672,61 @@
         ancestors: ['root'],
         edges: [],
         tone: 'primary',
-        summary: '起點：我就是要在 1/29 拿到季獎金？（選擇左側 N 觀望路線，或右側 Y 上車路線）'
+        summary: '起點：我非常想要獎金，也願意賣出勞權來換（選擇左側 N 觀望路線，或右側 Y 上車路線）'
       },
       '1n': {
         ancestors: ['root', '1n'],
         edges: ['root-1n'],
         tone: 'primary',
-        summary: '路徑：起點 → N → 相信公司不會差別待遇 → 下一步：1/29 觀察是否有獎金入帳'
+        summary: '路徑：起點 → N → 相信公司不會差別待遇 → 下一步：是否加回工會？'
+      },
+      rejoin: {
+        ancestors: ['root', '1n', 'rejoin'],
+        edges: ['root-1n', '1n-rejoin'],
+        tone: 'primary',
+        summary: '路徑：起點 → N → 相信公司不會差別待遇 → 加回工會？（需理監事同意後，並滿足些條件即可加回）'
       },
       obs: {
-        ancestors: ['root', '1n', 'obs'],
-        edges: ['root-1n', '1n-obs'],
+        ancestors: ['root', '1n', 'rejoin', 'obs'],
+        edges: ['root-1n', '1n-rejoin', 'rejoin-obs'],
         tone: 'primary',
-        summary: '路徑：起點 → N → 相信公司不會差別待遇 → 1/29 觀察是否有獎金入帳？（Y / N）'
+        summary: '路徑：起點 → N → 加回工會（Y）→ 1/29 觀察是否有獎金入帳？（Y / N）'
       },
       'obs-y': {
-        ancestors: ['root', '1n', 'obs', 'obs-y'],
-        edges: ['root-1n', '1n-obs', 'obs-y'],
+        ancestors: ['root', '1n', 'rejoin', 'obs', 'obs-y'],
+        edges: ['root-1n', '1n-rejoin', 'rejoin-obs', 'obs-y'],
         tone: 'success',
-        summary: '路徑：起點 → N → 相信公司不會差別待遇 → 1/29 有入帳（Y）→ 持續追查是否適用新制度'
+        summary: '路徑：起點 → N → 加回工會（Y）→ 1/29 有入帳（Y）→ 持續追查是否適用新制度'
       },
       'obs-n1': {
-        ancestors: ['root', '1n', 'obs', 'obs-n1'],
-        edges: ['root-1n', '1n-obs', 'obs-n1'],
+        ancestors: ['root', '1n', 'rejoin', 'obs', 'obs-n1'],
+        edges: ['root-1n', '1n-rejoin', 'rejoin-obs', 'obs-n1'],
         tone: 'error',
-        summary: '路徑：起點 → N → 相信公司不會差別待遇 → 1/29 未入帳（N）→ 公司已經觸犯「不當勞動行為」'
+        summary: '路徑：起點 → N → 加回工會（Y）→ 1/29 未入帳（N）→ 公司已經觸犯「不當勞動行為」'
       },
       'obs-n2': {
-        ancestors: ['root', '1n', 'obs', 'obs-n1', 'obs-n2'],
-        edges: ['root-1n', '1n-obs', 'obs-n1', 'obs-n1-n2'],
+        ancestors: ['root', '1n', 'rejoin', 'obs', 'obs-n1', 'obs-n2'],
+        edges: ['root-1n', '1n-rejoin', 'rejoin-obs', 'obs-n1', 'obs-n1-n2'],
         tone: 'error',
-        summary: '路徑：起點 → N → 1/29 未入帳（N）→ 公司觸犯「不當勞動行為」→ 團體申請「不當勞動行為」裁決'
+        summary: '路徑：起點 → N → 加回工會（Y）→ 1/29 未入帳（N）→ 公司觸犯「不當勞動行為」→ 團體申請「不當勞動行為」裁決'
+      },
+      'obs-solo': {
+        ancestors: ['root', '1n', 'rejoin', 'obs-solo'],
+        edges: ['root-1n', '1n-rejoin', 'rejoin-solo'],
+        tone: 'primary',
+        summary: '路徑：起點 → N → 不加回工會（N）→ 1/29 觀察是否有獎金入帳？（Y / N）'
+      },
+      'solo-y': {
+        ancestors: ['root', '1n', 'rejoin', 'obs-solo', 'solo-y'],
+        edges: ['root-1n', '1n-rejoin', 'rejoin-solo', 'solo-y'],
+        tone: 'success',
+        summary: '路徑：起點 → N → 不加回工會（N）→ 1/29 拿到（Y）→ 拿到，神奇，也恭喜，拿到獎金'
+      },
+      'solo-n': {
+        ancestors: ['root', '1n', 'rejoin', 'obs-solo', 'solo-n'],
+        edges: ['root-1n', '1n-rejoin', 'rejoin-solo', 'solo-n'],
+        tone: 'error',
+        summary: '路徑：起點 → N → 不加回工會（N）→ 1/29 沒拿到（N）→ 沒拿到，自行救濟'
       },
       '1y': {
         ancestors: ['root', '1y'],
@@ -668,7 +744,7 @@
         ancestors: ['root', '1y', '2n'],
         edges: ['root-1y', '1y-2n'],
         tone: 'primary',
-        summary: '路徑：起點 → Y（立刻找台車，啥勞權我都不要了）→ N（親自看條件再決定）→ 加入拚團/自組車 → 進入決議'
+        summary: '路徑：起點 → Y（立刻找台車，啥勞權我都不要了）→ N（親自看條件再決定）→ 加入 拚團/自組車 → 進入決議'
       },
       vote: {
         ancestors: ['root', '1y', '2n', 'vote'],
@@ -691,17 +767,27 @@
     };
 
     const edgeDefs = [
+      // Root splits
       { id: 'root-1n', from: 'root', to: '1n', label: 'N', tone: 'primary' },
       { id: 'root-1y', from: 'root', to: '1y', label: 'Y', tone: 'success' },
-      { id: '1n-obs', from: '1n', to: 'obs', label: '下一步', tone: 'primary' },
+      // Left (N) subtree -> 加回工會
+      { id: '1n-rejoin', from: '1n', to: 'rejoin', label: '下一步', tone: 'primary' },
+      { id: 'rejoin-obs', from: 'rejoin', to: 'obs', label: 'Y', tone: 'success' },
+      { id: 'rejoin-solo', from: 'rejoin', to: 'obs-solo', label: 'N', tone: 'warning' },
+      // Left-Y (加回工會) -> 1/29
       { id: 'obs-y', from: 'obs', to: 'obs-y', label: 'Y', tone: 'success' },
       { id: 'obs-n1', from: 'obs', to: 'obs-n1', label: 'N', tone: 'error' },
       { id: 'obs-n1-n2', from: 'obs-n1', to: 'obs-n2', label: '', tone: 'error' },
+      // Left-N (不加回工會) -> 1/29
+      { id: 'solo-y', from: 'obs-solo', to: 'solo-y', label: 'Y', tone: 'success' },
+      { id: 'solo-n', from: 'obs-solo', to: 'solo-n', label: 'N', tone: 'error' },
+      // Right (Y) subtree
       { id: '1y-2y', from: '1y', to: '2y', label: 'Y', tone: 'warning' },
       { id: '1y-2n', from: '1y', to: '2n', label: 'N', tone: 'primary' },
       { id: '2n-vote', from: '2n', to: 'vote', label: '', tone: 'primary' },
       { id: 'vote-3y', from: 'vote', to: '3y', label: 'Y', tone: 'success' },
       { id: 'vote-3n', from: 'vote', to: '3n', label: 'N', tone: 'error' },
+      // Loop back to Start
       { id: '3n-root', from: '3n', to: 'root', label: '回到起點', tone: 'error', loop: true }
     ];
 
