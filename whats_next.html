@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>whats_next｜2026 台灣美光勞資爭議</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Premise / Prerequisite Banner */
+    .premise-banner {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 5px solid #d97706;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.15rem;
+    }
+    .premise-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .premise-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fcd34d;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+    }
+    .premise-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.45;
+    }
+    .premise-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
+    }
+    .premise-step {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .premise-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #0f4c81;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .premise-step-text {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .premise-note {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #92400e;
+      line-height: 1.5;
+    }
+
+    /* Interactive Toolbar */
+    .dt-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .dt-status {
+      font-size: 0.86rem;
+      color: #334155;
+      font-weight: 600;
+      line-height: 1.45;
+      flex: 1 1 280px;
+    }
+    .dt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+    .dt-btn {
+      padding: 0.38rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+      transition: background-color 0.16s, border-color 0.16s;
+    }
+    .dt-btn:hover { background: #f1f5f9; }
+    .dt-btn-danger {
+      border-color: #dc2626;
+      color: #dc2626;
+      background: #fff1f2;
+    }
+    .dt-btn-danger:hover { background: #fee2e2; }
+    .dt-hidden { display: none !important; }
+
+    /* Decision Tree Surface */
+    .dt-scroll {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.15rem 1rem;
+      overflow-x: auto;
+    }
+    .dt-stage {
+      position: relative;
+      min-width: 760px;
+      padding-right: 56px;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+    .dt-svg {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .dt-labels {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .dt-content {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
+    .dt-center {
+      display: flex;
+      justify-content: center;
+    }
+    .dt-subtrees {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      align-items: start;
+    }
+    .dt-branch {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+      min-width: 0;
+    }
+    .dt-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    .dt-col-2 {
+      grid-column: 2;
+    }
+
+    /* Tree Nodes */
+    .tree-node {
+      font-family: inherit;
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 0.78rem 0.9rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.35rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      transition: transform 0.16s ease, opacity 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tree-node:hover { transform: translateY(-1px); }
+    .tree-node.center-node { text-align: center; align-items: center; }
+    .tree-node.max-root { max-width: 420px; }
+    .tree-node.max-mid { max-width: 300px; }
+    .tree-node.pill-node {
+      width: auto;
+      border-radius: 999px;
+      padding: 0.5rem 1.25rem;
+      align-items: center;
+      text-align: center;
+    }
+    .tree-node.b-primary { border: 2px solid #0f4c81; }
+    .tree-node.b-success { border: 2px solid #16a34a; }
+    .tree-node.b-error { border: 2px solid #dc2626; }
+    .tree-node.h-primary:hover { border-color: #0f4c81; }
+    .tree-node.h-success:hover { border-color: #16a34a; }
+    .tree-node.h-warning:hover { border-color: #d97706; }
+    .tree-node.h-error:hover { border-color: #dc2626; }
+
+    .node-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    .k-primary { color: #0f4c81; }
+    .k-success { color: #15803d; }
+    .k-warning { color: #b45309; }
+    .k-error { color: #b91c1c; }
+    .k-pill {
+      display: inline-block;
+      background: #eff6ff;
+      color: #0f4c81;
+      padding: 0.12rem 0.6rem;
+      border-radius: 999px;
+    }
+    .node-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+    .node-title-lg { font-size: 1.02rem; }
+    .node-desc {
+      font-size: 0.78rem;
+      color: #475569;
+      line-height: 1.5;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 0.45rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Highlight / Dim States */
+    .dimmed { opacity: 0.25; }
+    .node-active-primary {
+      border-color: #0f4c81 !important;
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.22);
+    }
+    .node-active-success {
+      border-color: #16a34a !important;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+    }
+    .node-active-warning {
+      border-color: #d97706 !important;
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.24);
+    }
+    .node-active-error {
+      border-color: #dc2626 !important;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+    }
+
+    .tree-edge {
+      transition: stroke 0.18s ease, stroke-width 0.18s ease, opacity 0.18s ease;
+    }
+    .edge-pill {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1.2;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      white-space: nowrap;
+      user-select: none;
+      transition: opacity 0.18s ease, background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .edge-pill.loop-pill {
+      writing-mode: vertical-rl;
+      padding: 0.48rem 0.22rem;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    .loop-animated {
+      animation: dashFlow 0.9s linear infinite;
+    }
+
+    /* Legend */
+    .dt-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 1.25rem;
+      margin-top: 0.9rem;
+      font-size: 0.8rem;
+      color: #475569;
+    }
+    .dt-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .dt-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .dt-dash {
+      width: 16px;
+      border-top: 2px dashed #dc2626;
+      display: inline-block;
+    }
+
+    @media (max-width: 640px) {
+      .premise-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-block">
+      <div class="header-title">2026 台灣美光勞資爭議：謠言查核、訴求與大事記 <span class="arrows">&gt;&gt;</span></div>
+      <div class="header-summary">
+        <strong>現況速覽（更新至 12/21）：</strong><strong>12/18 第四次勞資爭議調解正式破局</strong>——美光桃園工會指出資方在原 10 項條款外一再新增限制工會與會員權利條文，且官資夾殺下關工證書仍卡關逾 50 天，工會宣布<strong>「不魚死網破，選擇剪開漁網」</strong>，自 12/18 起於 667 號門口擺攤並於 <strong>12/18、12/21–24 受理快速退會</strong>，讓會員改循個人或 10 人以上組團調解爭取 1 月季獎金（詳見 <a href="mediation-guide.html" style="color:#0f4c81; font-weight:700;">七、發車辦法與比較</a>）。此外，12/19 工傷協會與工會痛批美光今年在台 2 死 1 重傷卻獲職安標竿獎、要求撤獎；12/21 連工總代表都在立院支持科技業勞退 20%，反擊網紅「10% 要知足」說詞。
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <a href="index.html" class="nav-link">一、謠言爭議 QA（事實查核）</a>
+      <a href="petitions.html" class="nav-link">二、核心訴求與糾紛起因</a>
+      <a href="timeline.html" class="nav-link">三、勞資協商與罷工大事記</a>
+      <a href="media.html" class="nav-link">四、財經輿論戰時間軸</a>
+      <a href="contact.html" class="nav-link">五、聯絡人與陳情窗口</a>
+      <a href="hunger-strike.html" class="nav-link">六、2026 全球絕食抗議排行</a>
+      <a href="mediation-guide.html" class="nav-link">七、發車辦法與比較</a>
+      <a href="whats_next.html" class="nav-link active">八、whats_next</a>
+    </nav>
+
+    <section class="context-card">
+      <h2><span class="section-badge">whats_next</span> 1/29 季獎金決策樹</h2>
+
+      <!-- Premise / Prerequisite Banner -->
+      <div class="premise-banner">
+        <div class="premise-head">
+          <span class="premise-tag">前提</span>
+          <div class="premise-title">這裡前提都是要先去填寫退會申請，只要有填寫工會會造冊後：</div>
+        </div>
+        <div class="premise-steps">
+          <div class="premise-step">
+            <span class="premise-num">1</span>
+            <span class="premise-step-text">確認你是會員</span>
+          </div>
+          <div class="premise-step">
+            <span class="premise-num">2</span>
+            <span class="premise-step-text">確認HR停扣會費</span>
+          </div>
+          <div class="premise-step">
+            <span class="premise-num">3</span>
+            <span class="premise-step-text">送市府退會名冊</span>
+          </div>
+        </div>
+        <div class="premise-note">※ 協調時候公司只能跟市府確認此人是否在工會名單上</div>
+      </div>
+
+      <!-- Interactive Status Toolbar -->
+      <div class="dt-toolbar">
+        <div id="status-text" class="dt-status">
+          點擊任一節點可高亮完整決策路徑；手機或窄螢幕可左右滑動檢視雙邊分支。
+        </div>
+        <div class="dt-actions">
+          <button id="btn-loop-restart" type="button" class="dt-btn dt-btn-danger dt-hidden">
+            ↻ 回到起點重選
+          </button>
+          <button id="btn-reset" type="button" class="dt-btn dt-hidden">
+            顯示完整決策樹
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Tree Surface -->
+      <div class="dt-scroll">
+        <div id="tree-stage" class="dt-stage">
+          <!-- Dynamic SVG Connector Layer -->
+          <svg id="tree-svg" class="dt-svg" aria-hidden="true">
+            <defs>
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94a3b8" />
+              </marker>
+              <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0f4c81" />
+              </marker>
+              <marker id="arrow-success" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#16a34a" />
+              </marker>
+              <marker id="arrow-warning" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d97706" />
+              </marker>
+              <marker id="arrow-error" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#dc2626" />
+              </marker>
+            </defs>
+            <g id="edges-layer"></g>
+          </svg>
+
+          <!-- Dynamic Edge Labels Layer -->
+          <div id="labels-layer" class="dt-labels"></div>
+
+          <!-- Tree Nodes Layout -->
+          <div class="dt-content">
+            <!-- LEVEL 1: Root Decision -->
+            <div class="dt-center">
+              <button id="node-root" data-node="root" type="button" class="tree-node center-node max-root b-primary">
+                <div class="node-kicker"><span class="k-pill">起點 · 1st</span></div>
+                <div class="node-title node-title-lg">我就是要在 1/29 拿到季獎金？</div>
+              </button>
+            </div>
+
+            <!-- TWO INDEPENDENT SUBTREES -->
+            <div class="dt-subtrees">
+              <!-- ==================== LEFT SUBTREE: N 路線 ==================== -->
+              <div class="dt-branch">
+                <!-- L2: 1N -->
+                <div class="dt-center">
+                  <button id="node-1n" data-node="1n" type="button" class="tree-node center-node max-mid b-primary">
+                    <div class="node-kicker k-primary">N · 觀望留守</div>
+                    <div class="node-title">相信公司不會差別待遇</div>
+                  </button>
+                </div>
+
+                <!-- L3: 1/29 觀察 -->
+                <div class="dt-center">
+                  <button id="node-obs" data-node="obs" type="button" class="tree-node center-node max-mid b-primary">
+                    <div class="node-kicker k-primary">下一步 · 檢核點</div>
+                    <div class="node-title">1/29 觀察是否有獎金入帳？</div>
+                  </button>
+                </div>
+
+                <!-- L4: obs-Y vs obs-N1 -->
+                <div class="dt-grid-2">
+                  <button id="node-obs-y" data-node="obs-y" type="button" class="tree-node h-success">
+                    <div class="node-kicker k-success">Y · 有獎金入帳</div>
+                    <div class="node-title">持續追查是否適用新制度</div>
+                  </button>
+
+                  <button id="node-obs-n1" data-node="obs-n1" type="button" class="tree-node h-error">
+                    <div class="node-kicker k-error">N · 未入帳 / 差別待遇</div>
+                    <div class="node-title">公司已經觸犯「不當勞動行為」</div>
+                  </button>
+                </div>
+
+                <!-- L5: obs-N2 -->
+                <div class="dt-grid-2">
+                  <div class="dt-col-2">
+                    <button id="node-obs-n2" data-node="obs-n2" type="button" class="tree-node b-error">
+                      <div class="node-kicker k-error">救濟行動</div>
+                      <div class="node-title">團體申請「不當勞動行為」裁決</div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ==================== RIGHT SUBTREE: Y 路線 ==================== -->
+              <div class="dt-branch">
+                <!-- L2: 1Y -->
+                <div class="dt-center">
+                  <button id="node-1y" data-node="1y" type="button" class="tree-node center-node max-mid b-success">
+                    <div class="node-kicker k-success">Y · 2nd 選擇上車方式</div>
+                    <div class="node-title">立刻找台車上</div>
+                  </button>
+                </div>
+
+                <!-- L3: 2Y vs 2N -->
+                <div class="dt-grid-2">
+                  <button id="node-2y" data-node="2y" type="button" class="tree-node h-warning">
+                    <div>
+                      <div class="node-kicker k-warning">Y · 無論條件什麼，就是要獎金</div>
+                      <div class="node-title">加入桃園自救會</div>
+                    </div>
+                    <div class="node-desc">自救會條件就是上車後不要堅持什麼勞權條件</div>
+                  </button>
+
+                  <button id="node-2n" data-node="2n" type="button" class="tree-node h-primary">
+                    <div>
+                      <div class="node-kicker k-primary">N · 我要親自看到條件，再決定是否想要拿權益交換獎金</div>
+                      <div class="node-title">加入非拚團 / 自組車</div>
+                    </div>
+                    <div class="node-desc">十人即可成團，成團後工會送市府調解，本人 or 委任信任的人去看條件後做決議</div>
+                  </button>
+                </div>
+
+                <!-- L4: 決議 Gate -->
+                <div class="dt-grid-2">
+                  <div class="dt-col-2 dt-center">
+                    <button id="node-vote" data-node="vote" type="button" class="tree-node pill-node b-primary">
+                      <span class="node-title">決議（看條件後決定）</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- L5: 3Y vs 3N -->
+                <div class="dt-grid-2">
+                  <button id="node-3y" data-node="3y" type="button" class="tree-node h-success">
+                    <div class="node-kicker k-success">Y · 接受條件</div>
+                    <div class="node-title">願意付出代價並拿到獎金</div>
+                  </button>
+
+                  <button id="node-3n" data-node="3n" type="button" class="tree-node h-error">
+                    <div class="node-kicker k-error">N · 拒絕條件 ↩</div>
+                    <div class="node-title">拒絕該代價，回到起點</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="dt-legend">
+        <span class="dt-legend-item"><span class="dt-dot" style="background:#0f4c81;"></span> 決策 / 觀察檢核</span>
+        <span class="dt-legend-item"><span class="dt-dot" style="background:#16a34a;"></span> 取得獎金 / 持續追查</span>
+        <span class="dt-legend-item"><span class="dt-dot" style="background:#d97706;"></span> 無條件上車</span>
+        <span class="dt-legend-item"><span class="dt-dot" style="background:#dc2626;"></span> 觸法裁決 / 拒絕代價</span>
+        <span class="dt-legend-item"><span class="dt-dash"></span> 回到起點</span>
+      </div>
+    </section>
+
+    <footer>
+      資料彙整自公開新聞報導、經濟部商工登記公示資料、財報數據、調解紀錄與工會陳情資料，可直接部署於 GitHub Pages。
+    </footer>
+  </div>
+
+  <script>
+    const stage = document.getElementById('tree-stage');
+    const edgesLayer = document.getElementById('edges-layer');
+    const labelsLayer = document.getElementById('labels-layer');
+    const statusText = document.getElementById('status-text');
+    const btnReset = document.getElementById('btn-reset');
+    const btnLoopRestart = document.getElementById('btn-loop-restart');
+
+    const COLORS = {
+      border: '#94a3b8',
+      primary: '#0f4c81',
+      success: '#16a34a',
+      warning: '#d97706',
+      error: '#dc2626'
+    };
+
+    const nodes = {
+      root: document.getElementById('node-root'),
+      '1n': document.getElementById('node-1n'),
+      obs: document.getElementById('node-obs'),
+      'obs-y': document.getElementById('node-obs-y'),
+      'obs-n1': document.getElementById('node-obs-n1'),
+      'obs-n2': document.getElementById('node-obs-n2'),
+      '1y': document.getElementById('node-1y'),
+      '2y': document.getElementById('node-2y'),
+      '2n': document.getElementById('node-2n'),
+      vote: document.getElementById('node-vote'),
+      '3y': document.getElementById('node-3y'),
+      '3n': document.getElementById('node-3n')
+    };
+
+    const nodeMeta = {
+      root: {
+        ancestors: ['root'],
+        edges: [],
+        tone: 'primary',
+        summary: '起點：我就是要在 1/29 拿到季獎金？（選擇左側 N 觀望路線，或右側 Y 上車路線）'
+      },
+      '1n': {
+        ancestors: ['root', '1n'],
+        edges: ['root-1n'],
+        tone: 'primary',
+        summary: '路徑：起點 → N → 相信公司不會差別待遇 → 下一步：1/29 觀察是否有獎金入帳'
+      },
+      obs: {
+        ancestors: ['root', '1n', 'obs'],
+        edges: ['root-1n', '1n-obs'],
+        tone: 'primary',
+        summary: '路徑：起點 → N → 相信公司不會差別待遇 → 1/29 觀察是否有獎金入帳？（Y / N）'
+      },
+      'obs-y': {
+        ancestors: ['root', '1n', 'obs', 'obs-y'],
+        edges: ['root-1n', '1n-obs', 'obs-y'],
+        tone: 'success',
+        summary: '路徑：起點 → N → 相信公司不會差別待遇 → 1/29 有入帳（Y）→ 持續追查是否適用新制度'
+      },
+      'obs-n1': {
+        ancestors: ['root', '1n', 'obs', 'obs-n1'],
+        edges: ['root-1n', '1n-obs', 'obs-n1'],
+        tone: 'error',
+        summary: '路徑：起點 → N → 相信公司不會差別待遇 → 1/29 未入帳（N）→ 公司已經觸犯「不當勞動行為」'
+      },
+      'obs-n2': {
+        ancestors: ['root', '1n', 'obs', 'obs-n1', 'obs-n2'],
+        edges: ['root-1n', '1n-obs', 'obs-n1', 'obs-n1-n2'],
+        tone: 'error',
+        summary: '路徑：起點 → N → 1/29 未入帳（N）→ 公司觸犯「不當勞動行為」→ 團體申請「不當勞動行為」裁決'
+      },
+      '1y': {
+        ancestors: ['root', '1y'],
+        edges: ['root-1y'],
+        tone: 'success',
+        summary: '路徑：起點 → Y → 立刻找台車上（選擇：桃園自救會 或 非拚團/自組車）'
+      },
+      '2y': {
+        ancestors: ['root', '1y', '2y'],
+        edges: ['root-1y', '1y-2y'],
+        tone: 'warning',
+        summary: '路徑：起點 → Y（立刻找台車上）→ Y（無論條件都要獎金）→ 加入桃園自救會'
+      },
+      '2n': {
+        ancestors: ['root', '1y', '2n'],
+        edges: ['root-1y', '1y-2n'],
+        tone: 'primary',
+        summary: '路徑：起點 → Y（立刻找台車上）→ N（親自看條件再決定）→ 加入非拚團/自組車 → 進入決議'
+      },
+      vote: {
+        ancestors: ['root', '1y', '2n', 'vote'],
+        edges: ['root-1y', '1y-2n', '2n-vote'],
+        tone: 'primary',
+        summary: '路徑：起點 → Y → N（非拚團/自組車）→ 看過條件後進行決議（Y / N）'
+      },
+      '3y': {
+        ancestors: ['root', '1y', '2n', 'vote', '3y'],
+        edges: ['root-1y', '1y-2n', '2n-vote', 'vote-3y'],
+        tone: 'success',
+        summary: '路徑：起點 → Y → N（非拚團/自組車）→ 決議 Y → 願意付出代價並拿到獎金'
+      },
+      '3n': {
+        ancestors: ['root', '1y', '2n', 'vote', '3n'],
+        edges: ['root-1y', '1y-2n', '2n-vote', 'vote-3n', '3n-root'],
+        tone: 'error',
+        summary: '路徑：起點 → Y → N（非拚團/自組車）→ 決議 N → 拒絕該代價，回到起點 ↩'
+      }
+    };
+
+    const edgeDefs = [
+      { id: 'root-1n', from: 'root', to: '1n', label: 'N', tone: 'primary' },
+      { id: 'root-1y', from: 'root', to: '1y', label: 'Y', tone: 'success' },
+      { id: '1n-obs', from: '1n', to: 'obs', label: '下一步', tone: 'primary' },
+      { id: 'obs-y', from: 'obs', to: 'obs-y', label: 'Y', tone: 'success' },
+      { id: 'obs-n1', from: 'obs', to: 'obs-n1', label: 'N', tone: 'error' },
+      { id: 'obs-n1-n2', from: 'obs-n1', to: 'obs-n2', label: '', tone: 'error' },
+      { id: '1y-2y', from: '1y', to: '2y', label: 'Y', tone: 'warning' },
+      { id: '1y-2n', from: '1y', to: '2n', label: 'N', tone: 'primary' },
+      { id: '2n-vote', from: '2n', to: 'vote', label: '', tone: 'primary' },
+      { id: 'vote-3y', from: 'vote', to: '3y', label: 'Y', tone: 'success' },
+      { id: 'vote-3n', from: 'vote', to: '3n', label: 'N', tone: 'error' },
+      { id: '3n-root', from: '3n', to: 'root', label: '回到起點', tone: 'error', loop: true }
+    ];
+
+    let selectedNode = null;
+
+    function rectRel(el, baseRect) {
+      const r = el.getBoundingClientRect();
+      return {
+        left: r.left - baseRect.left,
+        right: r.right - baseRect.left,
+        top: r.top - baseRect.top,
+        bottom: r.bottom - baseRect.top,
+        width: r.width,
+        height: r.height,
+        cx: r.left - baseRect.left + r.width / 2,
+        cy: r.top - baseRect.top + r.height / 2
+      };
+    }
+
+    function drawTree() {
+      const stageRect = stage.getBoundingClientRect();
+      edgesLayer.innerHTML = '';
+      labelsLayer.innerHTML = '';
+
+      const activeEdges = selectedNode ? new Set(nodeMeta[selectedNode].edges) : null;
+
+      edgeDefs.forEach(def => {
+        const fromR = rectRel(nodes[def.from], stageRect);
+        const toR = rectRel(nodes[def.to], stageRect);
+
+        const isActive = activeEdges ? activeEdges.has(def.id) : false;
+        const isDimmed = activeEdges ? !isActive : false;
+
+        let d = '';
+        let labelX = 0;
+        let labelY = 0;
+
+        if (def.loop) {
+          const startX = fromR.right;
+          const startY = fromR.cy;
+          const endX = toR.right + 6;
+          const endY = toR.cy;
+          const gutterX = stageRect.width - 20;
+          const r = 14;
+
+          d = [
+            `M ${startX} ${startY}`,
+            `L ${gutterX - r} ${startY}`,
+            `Q ${gutterX} ${startY} ${gutterX} ${startY - r}`,
+            `L ${gutterX} ${endY + r}`,
+            `Q ${gutterX} ${endY} ${gutterX - r} ${endY}`,
+            `L ${endX} ${endY}`
+          ].join(' ');
+
+          labelX = gutterX;
+          labelY = (startY + endY) / 2;
+        } else {
+          const sx = fromR.cx;
+          const sy = fromR.bottom;
+          const ex = toR.cx;
+          const ey = toR.top - 5;
+          const midY = sy + (ey - sy) * 0.48;
+
+          d = `M ${sx} ${sy} C ${sx} ${midY}, ${ex} ${midY}, ${ex} ${ey}`;
+          labelX = 0.5 * sx + 0.5 * ex;
+          labelY = sy + (toR.top - sy) * 0.46;
+        }
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        path.classList.add('tree-edge');
+
+        const strokeColor = isActive
+          ? COLORS[def.tone]
+          : (def.loop ? COLORS.error : COLORS.border);
+
+        path.setAttribute('stroke', strokeColor);
+        path.setAttribute('stroke-width', isActive ? '2.75' : (def.loop ? '1.75' : '2'));
+        path.style.opacity = isDimmed ? '0.2' : (def.loop && !isActive ? '0.68' : '0.95');
+
+        if (def.loop) {
+          path.setAttribute('stroke-dasharray', '6 6');
+          if (isActive) {
+            path.classList.add('loop-animated');
+          }
+        }
+
+        const markerTone = isActive ? def.tone : (def.loop ? 'error' : 'muted');
+        path.setAttribute('marker-end', `url(#arrow-${markerTone})`);
+        edgesLayer.appendChild(path);
+
+        if (def.label) {
+          const pill = document.createElement('div');
+          pill.className = def.loop ? 'edge-pill loop-pill' : 'edge-pill';
+          pill.style.left = `${labelX}px`;
+          pill.style.top = `${labelY}px`;
+          pill.textContent = def.label;
+
+          if (isActive) {
+            pill.style.backgroundColor = COLORS[def.tone];
+            pill.style.borderColor = COLORS[def.tone];
+            pill.style.color = '#ffffff';
+          } else {
+            pill.style.backgroundColor = '#ffffff';
+            pill.style.borderColor = def.loop ? COLORS.error : COLORS.border;
+            pill.style.color = def.loop ? COLORS.error : '#0f172a';
+            if (isDimmed) pill.style.opacity = '0.22';
+          }
+
+          labelsLayer.appendChild(pill);
+        }
+      });
+    }
+
+    function applySelection(nodeId) {
+      selectedNode = selectedNode === nodeId ? null : nodeId;
+
+      const meta = selectedNode ? nodeMeta[selectedNode] : null;
+      const activeNodes = meta ? new Set(meta.ancestors) : null;
+
+      Object.entries(nodes).forEach(([id, el]) => {
+        el.classList.remove(
+          'dimmed',
+          'node-active-primary',
+          'node-active-success',
+          'node-active-warning',
+          'node-active-error'
+        );
+
+        if (activeNodes) {
+          if (activeNodes.has(id)) {
+            if (id === selectedNode) {
+              el.classList.add(`node-active-${meta.tone}`);
+            }
+          } else {
+            el.classList.add('dimmed');
+          }
+        }
+      });
+
+      if (meta) {
+        statusText.textContent = meta.summary;
+        btnReset.classList.remove('dt-hidden');
+        btnLoopRestart.classList.toggle('dt-hidden', selectedNode !== '3n');
+      } else {
+        statusText.textContent = '點擊任一節點可高亮完整決策路徑；手機或窄螢幕可左右滑動檢視雙邊分支。';
+        btnReset.classList.add('dt-hidden');
+        btnLoopRestart.classList.add('dt-hidden');
+      }
+
+      drawTree();
+    }
+
+    Object.entries(nodes).forEach(([id, el]) => {
+      el.addEventListener('click', () => applySelection(id));
+    });
+
+    btnReset.addEventListener('click', () => applySelection(selectedNode));
+    btnLoopRestart.addEventListener('click', () => {
+      selectedNode = null;
+      applySelection('root');
+    });
+
+    const ro = new ResizeObserver(drawTree);
+    ro.observe(stage);
+    Object.values(nodes).forEach(el => ro.observe(el));
+    window.addEventListener('load', drawTree);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawTree);
+    }
+    requestAnimationFrame(drawTree);
+  </script>
+</body>
+</html>
