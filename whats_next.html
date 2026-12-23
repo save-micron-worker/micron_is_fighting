@@ -529,7 +529,7 @@
                   <button id="node-2n" data-node="2n" type="button" class="tree-node h-primary">
                     <div>
                       <div class="node-kicker k-primary">N · 我要親自看到條件，再決定是否想要拿權益交換獎金</div>
-                      <div class="node-title">加入非拚團 / 自組車</div>
+                      <div class="node-title">加入 拚團/自組車</div>
                     </div>
                     <div class="node-desc">十人即可成團，成團後工會送市府調解，本人 or 委任信任的人去看條件後做決議</div>
                   </button>
@@ -656,7 +656,7 @@
         ancestors: ['root', '1y'],
         edges: ['root-1y'],
         tone: 'success',
-        summary: '路徑：起點 → Y → 立刻找台車，啥勞權我都不要了（選擇：桃園自救會 或 非拚團/自組車）'
+        summary: '路徑：起點 → Y → 立刻找台車，啥勞權我都不要了（選擇：桃園自救會 或 拚團/自組車）'
       },
       '2y': {
         ancestors: ['root', '1y', '2y'],
@@ -668,25 +668,25 @@
         ancestors: ['root', '1y', '2n'],
         edges: ['root-1y', '1y-2n'],
         tone: 'primary',
-        summary: '路徑：起點 → Y（立刻找台車，啥勞權我都不要了）→ N（親自看條件再決定）→ 加入非拚團/自組車 → 進入決議'
+        summary: '路徑：起點 → Y（立刻找台車，啥勞權我都不要了）→ N（親自看條件再決定）→ 加入拚團/自組車 → 進入決議'
       },
       vote: {
         ancestors: ['root', '1y', '2n', 'vote'],
         edges: ['root-1y', '1y-2n', '2n-vote'],
         tone: 'primary',
-        summary: '路徑：起點 → Y → N（非拚團/自組車）→ 看過條件後進行決議（Y / N）'
+        summary: '路徑：起點 → Y → N（拚團/自組車）→ 看過條件後進行決議（Y / N）'
       },
       '3y': {
         ancestors: ['root', '1y', '2n', 'vote', '3y'],
         edges: ['root-1y', '1y-2n', '2n-vote', 'vote-3y'],
         tone: 'success',
-        summary: '路徑：起點 → Y → N（非拚團/自組車）→ 決議 Y → 願意付出代價並拿到獎金'
+        summary: '路徑：起點 → Y → N（拚團/自組車）→ 決議 Y → 願意付出代價並拿到獎金'
       },
       '3n': {
         ancestors: ['root', '1y', '2n', 'vote', '3n'],
         edges: ['root-1y', '1y-2n', '2n-vote', 'vote-3n', '3n-root'],
         tone: 'error',
-        summary: '路徑：起點 → Y → N（非拚團/自組車）→ 決議 N → 拒絕該代價，回到起點 ↩'
+        summary: '路徑：起點 → Y → N（拚團/自組車）→ 決議 N → 拒絕該代價，回到起點 ↩'
       }
     };
 
